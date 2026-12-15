@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE // 10" Denim &amp; Fynd Market Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --sidebar: #0d0d11;
+      --surface: #121217;
+      --surface-2: #18181f;
+      --surface-3: #20202a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #6366f1;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.14);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .brand-title span { color: var(--accent-2); }
+    .brand-pill {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .nav-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      padding: 12px 10px 4px;
+      font-weight: 700;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
+    .nav-item.active {
+      background: var(--accent-glow);
+      color: var(--text);
+      border-color: rgba(99, 102, 241, 0.38);
+    }
+    .nav-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .nav-count.alert { background: var(--red-bg); color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
+    .nav-count.green { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.35); }
+
+    /* Main Shell */
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Sticky Top Market Bar (StockX + SSENSE hybrid) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .global-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-width: 280px;
+      flex: 1;
+      max-width: 440px;
+    }
+    .global-search input {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 100%;
+      outline: none;
+      padding: 0;
+      min-width: 0;
+    }
+    .kbd {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ticker-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .ticker-pill strong { font-family: var(--mono); color: var(--text); }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .main {
+      padding: 24px 28px 64px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+
+    /* Buttons & Inputs */
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.15s ease;
+    }
+    button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    button.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    button.secondary:hover { border-color: var(--border-hover); background: var(--surface-3); }
+    button.small { padding: 5px 10px; font-size: 0.76rem; border-radius: 6px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input[type="text"], input[type="number"], input[type="password"], textarea { flex: 1; min-width: 190px; }
+
+    /* Sub-pills / Filter chips */
+    .subpills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .subpill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .subpill:hover { color: var(--text); border-color: var(--border-hover); }
+    .subpill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Editorial Product Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at 30% 20%, #232332 0%, #111116 100%);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+
+    .media-placeholder {
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .media-brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .media-spec {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent-2);
+      background: var(--accent-glow);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .float-top-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+    .float-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+    }
+    .float-bottom-left {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 2;
+    }
+
+    .discount-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #10b981;
+      color: #042f2e;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .hem-pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.8);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+    .source-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.78);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+    }
+    .heart-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 9, 11, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--muted);
+      font-size: 0.95rem;
+      backdrop-filter: blur(6px);
+    }
+    .heart-btn.starred { color: var(--amber); border-color: var(--amber); background: rgba(245, 158, 11, 0.18); }
+
+    .card-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--accent-2); }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .meta-tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .price-block { display: flex; align-items: baseline; gap: 6px; }
+    .price { font-family: var(--mono); font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .price-old { font-family: var(--mono); font-size: 0.8rem; color: var(--dim); text-decoration: line-through; }
+
+    .card-actions { display: flex; gap: 5px; }
+    .open-link {
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .open-link:hover { border-color: var(--accent); color: var(--accent-2); }
+
+    /* Panels, Tables, Badges */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .panel h3 { margin-bottom: 10px; font-size: 1.05rem; font-weight: 700; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .info-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-chip button { background: transparent; color: var(--red); padding: 0 4px; font-size: 0.9rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; display: inline-block; font-family: var(--mono); }
+    .badge.exact { background: var(--green-bg); color: var(--green); }
+    .badge.near { background: var(--amber-bg); color: var(--amber); }
+    .badge.wide { background: var(--accent-glow); color: var(--accent-2); }
+    .badge.narrow { background: var(--red-bg); color: var(--red); }
+
+    .verdict-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .verdict-box.exact { border-color: rgba(16, 185, 129, 0.45); background: var(--green-bg); }
+    .verdict-box.narrow { border-color: rgba(239, 68, 68, 0.45); background: var(--red-bg); }
+    .verdict-box.near { border-color: rgba(245, 158, 11, 0.45); background: var(--amber-bg); }
+
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); padding: 13px; border-radius: 10px; }
+    .stat-box .lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-box .val { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; margin-top: 4px; }
+
+    /* StockX-style Price Spread Gauge */
+    .gauge-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .gauge-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--amber) 50%, var(--red) 100%);
+      margin: 12px 0 8px;
+    }
+    .gauge-marker {
+      position: absolute;
+      top: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      transform: translateX(-50%);
+    }
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Quick-View Modal (GOAT / SSENSE style) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-media {
+      background: #14141b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      border-right: 1px solid var(--border);
+    }
+    .modal-media img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-info { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+      .nav-label, .brand-logo { display: none; }
+      .topbar { padding: 12px 16px; }
+      .main { padding: 18px 16px 50px; }
+      .modal-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-logo">
+      <div class="brand-title">ARCHIVE<span>10"</span></div>
+      <span class="brand-pill">LIVE</span>
+    </div>
+
+    <div class="nav-label">Denim Fit Terminal</div>
+    <div class="nav-item active" onclick="switchTab('listings', this)">
+      <span>10" Straight &amp; Baggy</span><span class="nav-count green" id="navMatchesCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('brands', this)"><span>Brand Sizing Audit</span></div>
+
+    <div class="nav-label">Fynd Feed &amp; Deals</div>
+    <div class="nav-item" onclick="switchTab('fynd', this)">
+      <span>For You / Feed</span><span class="nav-count" id="navFeedCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('deals', this)">
+      <span>Deals (15%+ Off)</span><span class="nav-count green" id="navDealsCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('favorites', this)">
+      <span>Favorites</span><span class="nav-count" id="navFavCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('alerts', this)">
+      <span>Alerts</span><span class="nav-count alert" id="navAlertsCount">0</span>
+    </div>
+
+    <div class="nav-label">AI &amp; Market Tools</div>
+    <div class="nav-item" onclick="switchTab('similar', this)">
+      <span>Similar Listings</span><span class="nav-count" id="navSimilarCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('pricecheck', this)"><span>Price Check</span></div>
+    <div class="nav-item" onclick="switchTab('sizecheck', this)"><span>Size Check</span></div>
+    <div class="nav-item" onclick="switchTab('jp', this)"><span>JP Auctions</span></div>
+    <div class="nav-item" onclick="switchTab('monitors', this)"><span>Monitors</span></div>
+    <div class="nav-item" onclick="switchTab('sellercheck', this)"><span>Seller Check</span></div>
+
+    <div class="nav-label">Directory &amp; Config</div>
+    <div class="nav-item" onclick="switchTab('directory', this)"><span>43 Stores &amp; Designers</span></div>
+    <div class="nav-item" onclick="switchTab('settings', this)"><span>Queries &amp; Settings</span></div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="global-search">
+        <span style="color:var(--dim);">&#x2315;</span>
+        <input type="text" id="globalSearchInput" placeholder="Search all denim, designers, deals..." oninput="handleGlobalSearch()" />
+        <span class="kbd">Ctrl+K</span>
+      </div>
+      <div class="ticker-bar">
+        <div class="ticker-pill"><span class="dot-live"></span> Last Scan: <strong id="lastScan">Ready</strong></div>
+        <div class="ticker-pill">10" Matches: <strong id="totalCount">0</strong></div>
+        <div class="ticker-pill">Scams Blocked: <strong id="blockedCount">0</strong></div>
+        <button id="scanBtn" onclick="triggerScan()">Scan Now</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">10" Straight &amp; Baggy</h1>
+          <div class="subtitle">Men's Straight-Leg &amp; Baggy Only &middot; Zero Women's Clothing &middot; Waist 29"–31" &middot; Strict 10.0" Flat Hem</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="secondary small" id="viewModeBtn" onclick="toggleViewMode()">View: Grid</button>
+        </div>
+      </div>
+
+      <!-- 10" Baggy & Straight Matches -->
+      <section id="tab-listings">
+        <div class="subpills" id="quickBrandPills">
+          <div class="subpill active" onclick="setQuickFilter('all', this)">All Matches</div>
+          <div class="subpill" onclick="setQuickFilter('deals', this)">On Sale / Deals</div>
+          <div class="subpill" onclick="setQuickFilter('jnco', this)">JNCO</div>
+          <div class="subpill" onclick="setQuickFilter('abercrombie', this)">Abercrombie</div>
+          <div class="subpill" onclick="setQuickFilter('valabasas', this)">Valabasas</div>
+          <div class="subpill" onclick="setQuickFilter('under100', this)">Under $100</div>
+        </div>
+        <div class="controls">
+          <input type="text" id="searchInput" placeholder="Filter by brand, wash, model..." oninput="renderListings()" />
+          <select id="sourceFilter" onchange="renderListings()"><option value="all">All Sources</option></select>
+        </div>
+        <div class="grid" id="listingsGrid"></div>
+      </section>
+
+      <!-- Fynd Feed -->
+      <section id="tab-fynd" class="hidden">
+        <div class="subpills" id="feedCatPills">
+          <div class="subpill active" onclick="setFeedCat('All', this)">For You (All)</div>
+          <div class="subpill" onclick="setFeedCat('StraightBaggy', this)">Straight / Baggy Denim</div>
+          <div class="subpill" onclick="setFeedCat('Streetwear', this)">Streetwear</div>
+          <div class="subpill" onclick="setFeedCat('Archive', this)">Archive</div>
+          <div class="subpill" onclick="setFeedCat('Vintage', this)">Vintage</div>
+          <div class="subpill" onclick="setFeedCat('Goods', this)">Goods</div>
+          <div class="subpill" onclick="setFeedCat('Bags', this)">Bags</div>
+        </div>
+        <div class="controls">
+          <input type="text" id="fyndSearch" placeholder="Search designer, title, size, store..." oninput="renderFynd()" />
+          <select id="fyndSort" onchange="renderFynd()">
+            <option value="trending">Sort: Trending</option>
+            <option value="deal">Sort: Best Deals (% Off)</option>
+            <option value="price_asc">Sort: Price Low → High</option>
+            <option value="price_desc">Sort: Price High → Low</option>
+          </select>
+          <select id="fyndSizeFilter" onchange="renderFynd()">
+            <option value="all">All Sizes</option>
+            <option value="fits">Fits You Only</option>
+          </select>
+        </div>
+        <div class="grid" id="fyndGrid"></div>
+      </section>
+
+      <!-- Deals -->
+      <section id="tab-deals" class="hidden">
+        <div class="subpills">
+          <div class="subpill active" onclick="setDealTier('all', this)">All Deals (15%+ Under)</div>
+          <div class="subpill" onclick="setDealTier('steals', this)">Steals (25%+ Under)</div>
+          <div class="subpill" onclick="setDealTier('good', this)">Good Prices (15–24% Under)</div>
+        </div>
+        <div class="grid" id="dealsGrid"></div>
+      </section>
+
+      <!-- Favorites -->
+      <section id="tab-favorites" class="hidden">
+        <div class="grid" id="favGrid"></div>
+      </section>
+
+      <!-- Alerts -->
+      <section id="tab-alerts" class="hidden">
+        <div class="controls">
+          <button class="secondary" onclick="markAlertsRead()">Mark All Read</button>
+        </div>
+        <div class="grid" id="alertsGrid"></div>
+      </section>
+
+      <!-- Similar Listings (Advanced Reverse Image Search) -->
+      <section id="tab-similar" class="hidden">
+        <div class="panel">
+          <h3>Similar Listings — Advanced Reverse Image &amp; Exact-Copy Finder</h3>
+          <p class="subtitle" style="margin-bottom:14px;">Runs Google Lens, Bing Visual Search, Yandex Reverse Image, perceptual dHash matching, and multi-marketplace exact-item + sold scans. Exact same-size copies are automatically added to the website; if none exist, it tells you honestly.</p>
+          <div class="controls">
+            <input type="text" id="simUrl" placeholder="Paste listing URL (auto-grabs photo, title, size &amp; price)" />
+            <input type="text" id="simImgUrl" placeholder="Optional: Direct Image URL (.jpg/.png)" />
+          </div>
+          <div class="controls">
+            <input type="text" id="simTitle" placeholder="Item title / model" />
+            <input type="text" id="simBrand" placeholder="Brand" />
+            <input type="text" id="simSize" placeholder="Exact Size (e.g. 30, 32, M)" />
+            <input type="number" id="simPrice" placeholder="Asking Price ($)" />
+            <button id="simBtn" onclick="runSimilarListings()">Find Similar Listings</button>
+          </div>
+          <div id="simResult"></div>
+        </div>
+        <div class="panel">
+          <h3>Exact-Copy Listings Added to Website (<span id="savedSimCount">0</span>)</h3>
+          <div class="grid" id="savedSimGrid"></div>
+        </div>
+      </section>
+
+      <!-- Price Check -->
+      <section id="tab-pricecheck" class="hidden">
+        <div class="panel">
+          <h3>Price Check — Live Condition Average &amp; Deal / Loss Terminal</h3>
+          <p class="subtitle" style="margin-bottom:14px;">Paste any listing URL or enter item details below. Pulls live sold + active comps for that exact item &amp; condition, plots your asking price against the market spread, and tells you your exact $ and % deal or loss.</p>
+          <div class="controls">
+            <input type="text" id="pcUrl" placeholder="Paste listing URL (optional — auto-grabs title, price &amp; condition)" />
+          </div>
+          <div class="controls">
+            <input type="text" id="pcTitle" placeholder="Item title / model (e.g. Number Nine AW04 Pain Denim)" />
+            <input type="text" id="pcBrand" placeholder="Brand (e.g. Number (N)ine, JNCO)" />
+          </div>
+          <div class="controls">
+            <select id="pcCondition">
+              <option value="new">Condition: New with Tags / Deadstock</option>
+              <option value="like_new">Condition: Like New / Gently Used</option>
+              <option value="used" selected>Condition: Used / Good</option>
+              <option value="fair">Condition: Fair / Heavily Worn</option>
+            </select>
+            <input type="number" id="pcPrice" placeholder="Asking Price ($)" />
+            <button id="pcBtn" onclick="runPriceCheck()">Run Price Check</button>
+          </div>
+          <div id="pcResult"></div>
+        </div>
+      </section>
+
+      <!-- Size Check -->
+      <section id="tab-sizecheck" class="hidden">
+        <div class="panel">
+          <h3>Size Check — URL or Measurement Parser</h3>
+          <p class="subtitle" style="margin-bottom:12px;">Paste a listing URL or raw measurements. Checks against Men's Straight/Baggy, Waist 29"–31", and strict 10.0" flat leg opening (20" around / 25.4 cm).</p>
+          <div class="controls">
+            <input type="text" id="scUrl" placeholder="Optional: Paste listing URL to auto-grab measurements" />
+          </div>
+          <div class="controls">
+            <textarea id="sizeCheckInput" rows="4" placeholder='Or paste description: Men&#39;s baggy distressed jeans, size 30x32, waist 15", leg opening 10"'></textarea>
+          </div>
+          <button onclick="runSizeCheck()">Check Fit</button>
+          <div id="sizeCheckResult" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- JP Auctions -->
+      <section id="tab-jp" class="hidden">
+        <div class="panel">
+          <h3>Japan Marketplaces &amp; Proxy Estimator</h3>
+          <p class="subtitle" style="margin-bottom:12px;">Search Mercari JP, Yahoo Auctions, Rakuma, PayPay Flea Market, TREFAC, RINKAN, Buyee, and ZenMarket with JPY → USD + proxy shipping estimate.</p>
+          <div class="controls">
+            <input type="text" id="jpQuery" placeholder="Search keyword (e.g. Number Nine denim, Undercover pants, JNCO)" value="Number Nine denim" />
+            <input type="number" id="jpYen" placeholder="Item price in JPY (e.g. 18000)" value="18000" />
+            <button onclick="runJpSearch()">Search JP Markets</button>
+          </div>
+          <div id="jpResult"></div>
+        </div>
+      </section>
+
+      <!-- Monitors -->
+      <section id="tab-monitors" class="hidden">
+        <div class="panel">
+          <h3>Live Keyword &amp; Price-Drop Monitors</h3>
+          <div class="controls">
+            <input type="text" id="monQuery" placeholder="Keyword or designer (e.g. Valabasas baggy 30)" />
+            <input type="number" id="monMaxPrice" placeholder="Max Price ($)" value="250" />
+            <input type="number" id="monMinDeal" placeholder="Min Deal %" value="15" />
+            <button onclick="addMonitor()">Add Monitor</button>
+          </div>
+          <div id="monitorsList"></div>
+        </div>
+      </section>
+
+      <!-- Seller Check -->
+      <section id="tab-sellercheck" class="hidden">
+        <div class="panel">
+          <h3>Seller Check — Photo Reuse &amp; Risk Audit</h3>
+          <div class="controls">
+            <input type="text" id="selUrl" placeholder="Paste listing URL to inspect" />
+            <input type="text" id="selName" placeholder="Or seller handle (optional)" />
+            <button onclick="runSellerCheck()">Check Seller</button>
+          </div>
+          <div id="sellerResult"></div>
+        </div>
+      </section>
+
+      <!-- 43 Stores & 41 Designers -->
+      <section id="tab-directory" class="hidden">
+        <div class="panel">
+          <h3>Fynd Watched Designers (41)</h3>
+          <div class="chip-wrap" id="fyndDesigners"></div>
+        </div>
+        <div class="panel">
+          <h3>Fynd 43 Marketplaces &amp; Boutiques</h3>
+          <div id="fyndStoresGrouped"></div>
+        </div>
+      </section>
+
+      <!-- Brand Sizing Audit -->
+      <section id="tab-brands" class="hidden">
+        <table>
+          <thead>
+            <tr><th>Brand / Model</th><th>Size 30 Leg Opening</th><th>Fit Status</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="brandsBody"></tbody>
+        </table>
+      </section>
+
+      <!-- Queries & Settings -->
+      <section id="tab-settings" class="hidden">
+        <div class="panel">
+          <h3>Active 10" Straight &amp; Baggy Search Queries</h3>
+          <div class="controls">
+            <input type="text" id="newQueryInput" placeholder='Add search query (e.g. "jnco low down 30")' />
+            <button onclick="addQuery()">Add Query</button>
+          </div>
+          <div class="chip-wrap" id="queryList"></div>
+        </div>
+        <div class="panel">
+          <h3>Scan Detection: Blocked Scams, Fake Photos &amp; Crap Brands</h3>
+          <p class="subtitle" style="margin-bottom:8px;">Automatically blocks listings under $15 (or below brand resale minimums like $10 Balenciaga/JNCO), reused/tiny/broken photos, replica keywords, and fast-fashion brands (Shein, Temu, Fashion Nova, H&amp;M, etc.).</p>
+          <div class="chip-wrap" id="rejectedLog"><span class="subtitle">No blocked items logged in this session yet.</span></div>
+        </div>
+        <div class="panel">
+          <h3>Scanner, Reverse Image &amp; Alert Settings</h3>
+          <div class="controls">
+            <input type="number" id="intervalInput" min="60" placeholder="Scan interval (seconds)" />
+            <input type="text" id="webhookInput" placeholder="Discord Webhook URL (optional)" />
+            <input type="password" id="geminiInput" placeholder="Gemini API Key (optional)" />
+            <input type="password" id="serpapiInput" placeholder="SerpAPI Key for Google Lens (optional)" />
+            <button onclick="saveSettings()">Save Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick-View Product Modal (GOAT / SSENSE Style) -->
+  <div id="quickViewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-info">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge wide" id="modalSource">SOURCE</span>
+          <button class="secondary small" onclick="closeModal()">✕ Close</button>
+        </div>
+        <h2 id="modalTitle" style="font-size:1.15rem;line-height:1.3;"></h2>
+        <div id="modalPriceRow" style="display:flex;align-items:baseline;gap:10px;"></div>
+        <div id="modalSpecs" class="meta-strip"></div>
+        <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+          <button id="modalSimilarBtn">Similar Listings</button>
+          <button class="secondary" id="modalPriceBtn">Price Check</button>
+          <a id="modalLink" class="open-link" style="padding:9px 14px;" href="#" target="_blank" rel="noopener">Open Listing ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allListings = [];
+    let fyndData = { feed: [], stores: {}, designers: [], alerts: [], monitors: [], similar_listings: [] };
+    let feedCategory = 'All';
+    let dealTier = 'all';
+    let quickFilter = 'all';
+    let viewMode = 'grid';
+    let activeTab = 'listings';
+
+    const TAB_TITLES = {
+      listings: '10" Straight & Baggy',
+      fynd: 'For You / Fynd Feed',
+      deals: 'Deals (15%+ Under Market)',
+      favorites: 'Favorites',
+      alerts: 'Alerts',
+      similar: 'Similar Listings (Reverse Image AI)',
+      pricecheck: 'Price Check',
+      sizecheck: 'Size Check',
+      jp: 'JP Auctions & Proxy Search',
+      monitors: 'Monitors',
+      sellercheck: 'Seller Check',
+      directory: '43 Stores & 41 Designers',
+      brands: 'Brand Sizing Audit',
+      settings: 'Queries & Settings'
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('globalSearchInput').focus();
+      }
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function switchTab(name, el) {
+      activeTab = name;
+      document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+      Object.keys(TAB_TITLES).forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
+      });
+      document.getElementById('pageTitle').textContent = TAB_TITLES[name] || name;
+    }
+
+    function toggleViewMode() {
+      viewMode = viewMode === 'grid' ? 'list' : 'grid';
+      document.getElementById('viewModeBtn').textContent = `View: ${viewMode === 'grid' ? 'Grid' : 'List'}`;
+      renderListings();
+      renderFynd();
+    }
+
+    function setQuickFilter(qf, el) {
+      quickFilter = qf;
+      document.querySelectorAll('#quickBrandPills .subpill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderListings();
+    }
+
+    function setFeedCat(cat, el) {
+      feedCategory = cat;
+      document.querySelectorAll('#feedCatPills .subpill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderFynd();
+    }
+
+    function setDealTier(tier, el) {
+      dealTier = tier;
+      document.querySelectorAll('#tab-deals .subpill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderDeals();
+    }
+
+    function handleGlobalSearch() {
+      const val = document.getElementById('globalSearchInput').value;
+      document.getElementById('searchInput').value = val;
+      document.getElementById('fyndSearch').value = val;
+      renderListings();
+      renderFynd();
+    }
+
+    function parsePriceNum(p) {
+      const m = String(p || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : 999999;
+    }
+
+    function openQuickView(item) {
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSource').textContent = item.source || item.brand || 'Listing';
+      document.getElementById('modalLink').href = item.url || '#';
+
+      const mediaEl = document.getElementById('modalMedia');
+      mediaEl.innerHTML = item.image_url
+        ? `<img src="${item.image_url}" alt="${item.title}" />`
+        : `<div class="media-placeholder"><div class="media-brand">${item.brand || item.source}</div><div class="media-spec">${item.leg_opening || item.size || 'Archive'}</div></div>`;
+
+      document.getElementById('modalPriceRow').innerHTML = `
+        <span class="price" style="font-size:1.35rem;">${item.price}</span>
+        ${item.market_avg ? `<span class="price-old">$${item.market_avg}</span>` : ''}
+        ${item.deal_pct ? `<span class="discount-pill">-${item.deal_pct}% OFF</span>` : ''}
+      `;
+
+      const specs = [];
+      if (item.waist) specs.push(`Waist: ${item.waist}`);
+      if (item.leg_opening) specs.push(`Hem: ${item.leg_opening}`);
+      if (item.inseam) specs.push(`Inseam: ${item.inseam}`);
+      if (item.wash) specs.push(`Wash: ${item.wash}`);
+      if (item.size) specs.push(`Size: ${item.size}`);
+      document.getElementById('modalSpecs').innerHTML = specs.map(s => `<span class="meta-tag">${s}</span>`).join('');
+
+      document.getElementById('modalSimilarBtn').onclick = () => {
+        closeModal();
+        quickSimilarListings(item.url, item.title, item.brand || item.source, item.waist || item.size || '', item.price);
+      };
+      document.getElementById('modalPriceBtn').onclick = () => {
+        closeModal();
+        quickPriceCheck(item.url, item.title, item.brand || item.source, item.price);
+      };
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+    }
+
+    async function loadAll() {
+      const [listingsRes, brandsRes, statusRes, fyndRes] = await Promise.all([
+        fetch('/api/listings'), fetch('/api/brands'), fetch('/api/status'), fetch('/api/fynd')
+      ]);
+      allListings = await listingsRes.json();
+      const brands = await brandsRes.json();
+      const status = await statusRes.json();
+      fyndData = await fyndRes.json();
+
+      populateSourceFilter();
+      renderListings();
+      renderFynd();
+      renderDeals();
+      renderFavorites();
+      renderAlerts();
+      renderMonitors();
+      renderSavedSimilar();
+      renderDirectory();
+      renderBrands(brands);
+      renderStatus(status);
+    }
+
+    function populateSourceFilter() {
+      const sel = document.getElementById('sourceFilter');
+      const current = sel.value;
+      const sources = [...new Set(allListings.map(i => i.source))];
+      sel.innerHTML = '<option value="all">All Sources</option>' + sources.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (sources.includes(current)) sel.value = current;
+    }
+
+    function quickPriceCheck(url, title, brand, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-item').forEach(n => { if (n.textContent.includes('Price Check')) nav = n; });
+      switchTab('pricecheck', nav);
+      document.getElementById('pcUrl').value = url || '';
+      document.getElementById('pcTitle').value = title || '';
+      document.getElementById('pcBrand').value = brand || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('pcPrice').value = num < 999999 ? num : '';
+      runPriceCheck();
+    }
+
+    function quickSimilarListings(url, title, brand, size, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-item').forEach(n => { if (n.textContent.includes('Similar Listings')) nav = n; });
+      switchTab('similar', nav);
+      document.getElementById('simUrl').value = url || '';
+      document.getElementById('simImgUrl').value = '';
+      document.getElementById('simTitle').value = title || '';
+      document.getElementById('simBrand').value = brand || '';
+      document.getElementById('simSize').value = size || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('simPrice').value = num < 999999 ? num : '';
+      runSimilarListings();
+    }
+
+    function renderListings() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const src = document.getElementById('sourceFilter').value;
+      const filtered = allListings.filter(item => {
+        if (src !== 'all' && item.source !== src) return false;
+        const blob = `${item.title} ${item.wash} ${item.style} ${item.source}`.toLowerCase();
+        if (quickFilter === 'deals' && !(item.deal_pct > 0)) return false;
+        if (quickFilter === 'jnco' && !blob.includes('jnco')) return false;
+        if (quickFilter === 'abercrombie' && !blob.includes('abercrombie')) return false;
+        if (quickFilter === 'valabasas' && !blob.includes('valabasas')) return false;
+        if (quickFilter === 'under100' && parsePriceNum(item.price) >= 100) return false;
+        if (q && !blob.includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('listingsGrid');
+      if (viewMode === 'list') {
+        grid.className = '';
+        grid.innerHTML = `<table><thead><tr><th>Source</th><th>Item</th><th>Waist</th><th>Hem</th><th>Price</th><th>Actions</th></tr></thead><tbody>` +
+          filtered.map(item => `<tr>
+            <td><span class="badge wide">${item.source}</span></td>
+            <td><strong>${item.title}</strong> ${item.deal_pct ? `<span class="badge exact">-${item.deal_pct}%</span>` : ''}</td>
+            <td>${item.waist}</td>
+            <td>${item.leg_opening}</td>
+            <td><strong>${item.price}</strong> ${item.market_avg ? `<span class="price-old">$${item.market_avg}</span>` : ''}</td>
+            <td><div style="display:flex;gap:5px;"><button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(item.url)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.source)}, ${JSON.stringify(item.waist)}, ${JSON.stringify(item.price)})'>Similar</button><a class="open-link" href="${item.url}" target="_blank">View ↗</a></div></td>
+          </tr>`).join('') + `</tbody></table>`;
+        return;
+      }
+
+      grid.className = 'grid';
+      grid.innerHTML = filtered.map(item => {
+        const jsonItem = JSON.stringify(item).replace(/'/g, "&#39;");
+        return `
+        <div class="card">
+          <div class="card-media" onclick='openQuickView(${jsonItem})'>
+            ${item.image_url
+              ? `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`
+              : `<div class="media-placeholder"><div class="media-brand">${item.source}</div><div class="media-spec">${item.wash || 'Denim'} &middot; 10.0" Hem</div></div>`}
+            <div class="float-top-left">
+              ${item.deal_pct ? `<span class="discount-pill">-${item.deal_pct}% OFF</span>` : ''}
+              <span class="hem-pill">10.0" HEM</span>
+            </div>
+            <div class="float-top-right">
+              <button class="heart-btn ${item.starred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar('${item.id}','listings')">${item.starred ? '★' : '☆'}</button>
+            </div>
+            <div class="float-bottom-left"><span class="source-pill">${item.source}</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick='openQuickView(${jsonItem})'>${item.title}</div>
+            <div class="meta-strip">
+              <span class="meta-tag">${item.waist}</span>
+              <span class="meta-tag">${item.inseam}</span>
+              <span class="meta-tag">${item.wash}</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price">${item.price}</span>
+                ${item.market_avg ? `<span class="price-old">$${item.market_avg}</span>` : ''}
+              </div>
+              <div class="card-actions">
+                <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(item.url)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.source)}, ${JSON.stringify(item.waist)}, ${JSON.stringify(item.price)})'>Similar</button>
+                <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(item.url)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.source)}, ${JSON.stringify(item.price)})'>Check</button>
+                <a class="open-link" href="${item.url}" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderFyndCard(i) {
+      const jsonItem = JSON.stringify(i).replace(/'/g, "&#39;");
+      const warn = i.tag.includes('Not') || i.tag.includes('warning');
+      return `
+        <div class="card">
+          <div class="card-media" onclick='openQuickView(${jsonItem})'>
+            ${i.image_url
+              ? `<img src="${i.image_url}" alt="${i.title}" loading="lazy" />`
+              : `<div class="media-placeholder"><div class="media-brand">${i.brand}</div><div class="media-spec">${i.category || 'Archive'} &middot; Size ${i.size}</div></div>`}
+            <div class="float-top-left">
+              ${i.deal_pct ? `<span class="discount-pill">-${i.deal_pct}% vs market</span>` : ''}
+              <span class="hem-pill">${warn ? 'Check Size' : 'Size ' + i.size}</span>
+            </div>
+            <div class="float-top-right">
+              <button class="heart-btn ${i.starred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar('${i.id}','fynd')">${i.starred ? '★' : '☆'}</button>
+            </div>
+            <div class="float-bottom-left"><span class="source-pill">${i.source}</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick='openQuickView(${jsonItem})'>${i.title}</div>
+            <div class="meta-strip">
+              <span class="meta-tag">${i.brand}</span>
+              <span class="meta-tag">${i.tag}</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price">${i.price}</span>
+                ${i.market_avg && i.deal_pct ? `<span class="price-old">$${i.market_avg}</span>` : ''}
+              </div>
+              <div class="card-actions">
+                <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(i.url)}, ${JSON.stringify(i.title)}, ${JSON.stringify(i.brand)}, ${JSON.stringify(i.size)}, ${JSON.stringify(i.price)})'>Similar</button>
+                <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(i.url)}, ${JSON.stringify(i.title)}, ${JSON.stringify(i.brand)}, ${JSON.stringify(i.price)})'>Check</button>
+                <a class="open-link" href="${i.url}" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFynd() {
+      const q = (document.getElementById('fyndSearch').value || '').toLowerCase();
+      const sortBy = document.getElementById('fyndSort').value;
+      const sizeF = document.getElementById('fyndSizeFilter').value;
+
+      let items = (fyndData.feed || []).filter(i => {
+        if (feedCategory === 'StraightBaggy') {
+          const t = (i.title + ' ' + i.brand).toLowerCase();
+          if (!/(denim|jeans|pants|baggy|straight|wide|relaxed)/.test(t)) return false;
+        } else if (feedCategory !== 'All' && i.category !== feedCategory) return false;
+        if (sizeF === 'fits' && String(i.tag).includes('Not your size')) return false;
+        if (q && !`${i.brand} ${i.title} ${i.size} ${i.source}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sortBy === 'deal') items.sort((a, b) => (b.deal_pct || 0) - (a.deal_pct || 0));
+      else if (sortBy === 'price_asc') items.sort((a, b) => parsePriceNum(a.price) - parsePriceNum(b.price));
+      else if (sortBy === 'price_desc') items.sort((a, b) => parsePriceNum(b.price) - parsePriceNum(a.price));
+
+      document.getElementById('fyndGrid').innerHTML = items.map(renderFyndCard).join('');
+      document.getElementById('navFeedCount').textContent = (fyndData.feed || []).length;
+    }
+
+    function renderDeals() {
+      const deals = (fyndData.feed || []).filter(i => {
+        const d = i.deal_pct || 0;
+        if (dealTier === 'steals') return d >= 25;
+        if (dealTier === 'good') return d >= 15 && d < 25;
+        return d >= 15;
+      });
+      document.getElementById('dealsGrid').innerHTML = deals.map(renderFyndCard).join('') || '<div class="panel">No deals in this tier yet.</div>';
+      document.getElementById('navDealsCount').textContent = (fyndData.feed || []).filter(i => (i.deal_pct || 0) >= 15).length;
+    }
+
+    function renderFavorites() {
+      const favListings = allListings.filter(i => i.starred).map(item => `
+        <div class="card">
+          <div class="card-media"><div class="media-placeholder"><div class="media-brand">${item.source}</div><div class="media-spec">10.0" Hem</div></div><div class="float-top-right"><button class="heart-btn starred" onclick="toggleStar('${item.id}','listings')">★</button></div></div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-footer"><span class="price">${item.price}</span><a class="open-link" href="${item.url}" target="_blank">View ↗</a></div>
+          </div>
+        </div>
+      `);
+      const favFynd = (fyndData.feed || []).filter(i => i.starred).map(renderFyndCard);
+      const combined = [...favListings, ...favFynd];
+      document.getElementById('favGrid').innerHTML = combined.join('') || '<div class="panel">No favorites yet — click ☆ on any card to save it here.</div>';
+      document.getElementById('navFavCount').textContent = combined.length;
+    }
+
+    function renderAlerts() {
+      const alerts = fyndData.alerts || [];
+      document.getElementById('alertsGrid').innerHTML = alerts.map(a => `
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge wide">${a.type}</span>
+              <span class="badge ${a.read ? 'wide' : 'exact'}">${a.read ? 'Read' : 'New'}</span>
+            </div>
+            <div class="card-title">${a.title}</div>
+            <div class="meta-strip">
+              <span class="meta-tag">${a.brand}</span>
+              <span class="meta-tag">${a.time}</span>
+              <span class="meta-tag">Market: ${a.market_avg}</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">${a.price}</span>
+              <div class="card-actions">
+                <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(a.url)}, ${JSON.stringify(a.title)}, ${JSON.stringify(a.brand)}, "", ${JSON.stringify(a.price)})'>Similar</button>
+                <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(a.url)}, ${JSON.stringify(a.title)}, ${JSON.stringify(a.brand)}, ${JSON.stringify(a.price)})'>Check</button>
+                <a class="open-link" href="${a.url}" target="_blank">↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSavedSimilar() {
+      const items = fyndData.similar_listings || [];
+      document.getElementById('savedSimCount').textContent = items.length;
+      document.getElementById('navSimilarCount').textContent = items.length;
+      document.getElementById('savedSimGrid').innerHTML = items.map(c => `
+        <div class="card">
+          <div class="card-media">
+            ${c.image_url ? `<img src="${c.image_url}" alt="${c.title}" />` : `<div class="media-placeholder"><div class="media-brand">${c.source}</div></div>`}
+            <div class="float-top-left"><span class="discount-pill">${c.visual_score ? c.visual_score + '% Visual' : c.text_score + '% Match'}</span></div>
+            <div class="float-bottom-left"><span class="source-pill">${c.source}</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${c.title}</div>
+            <div class="meta-strip"><span class="meta-tag">Size ${c.size}</span><span class="meta-tag">${c.condition}</span></div>
+            <div class="card-footer"><span class="price">${c.price}</span><a class="open-link" href="${c.url}" target="_blank" rel="noopener">Open ↗</a></div>
+          </div>
+        </div>
+      `).join('') || '<div class="subtitle">No exact copies added yet. Click "Similar" on any listing or paste a URL above.</div>';
+    }
+
+    async function runSimilarListings() {
+      const btn = document.getElementById('simBtn');
+      btn.disabled = true;
+      btn.textContent = 'Running Reverse Image & Marketplace Scan...';
+      try {
+        const res = await fetch('/api/similar_listings', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: document.getElementById('simUrl').value,
+            image_url: document.getElementById('simImgUrl').value,
+            title: document.getElementById('simTitle').value,
+            brand: document.getElementById('simBrand').value,
+            size: document.getElementById('simSize').value,
+            asking_price: document.getElementById('simPrice').value,
+          })
+        });
+        const d = await res.json();
+        const ps = d.price_summary;
+        const activeRange = ps.active_min ? `$${ps.active_min} – $${ps.active_max}` : 'None found';
+        const soldRange = ps.sold_min ? `$${ps.sold_min} – $${ps.sold_max}` : 'None found';
+
+        document.getElementById('simResult').innerHTML = `
+          <div class="verdict-box ${d.found_exact_same_size ? 'exact' : 'near'}">
+            <div>
+              <strong>${d.status_message}</strong>
+              <div class="subtitle" style="color:var(--text);margin-top:4px;">Target: ${d.target.title} (Size: ${d.target.size}) ${d.target.dhash_ready ? '· Perceptual dHash Active' : ''}</div>
+            </div>
+            <span class="badge ${ps.upcharge_class}">${ps.upcharge_verdict}</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Active Price Range</div><div class="val">${activeRange}</div></div>
+            <div class="stat-box"><div class="lbl">Active Avg</div><div class="val">${ps.active_avg ? '$' + ps.active_avg : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Price Range</div><div class="val">${soldRange}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Avg</div><div class="val">${ps.sold_avg ? '$' + ps.sold_avg : 'N/A'}</div></div>
+          </div>
+          ${d.reverse_links.length ? `
+            <div style="margin-bottom:14px;">
+              <span class="subtitle" style="margin-right:8px;">Direct Reverse Image Engines:</span>
+              ${d.reverse_links.map(l => `<a class="open-link" href="${l.url}" target="_blank" style="margin-right:6px;">${l.name} ↗</a>`).join('')}
+            </div>` : ''}
+          ${d.sold_comps.length ? `
+            <h4 style="margin:12px 0 8px;">Sold Listings Found (Upcharge Proof)</h4>
+            <table style="margin-bottom:14px;">
+              <thead><tr><th>Source</th><th>Sold Item</th><th>Price</th><th>Link</th></tr></thead>
+              <tbody>${d.sold_comps.map(c => `<tr><td><span class="badge exact">${c.source}</span></td><td>${c.title}</td><td><strong>$${c.price_num}</strong></td><td><a class="open-link" href="${c.url}" target="_blank">View ↗</a></td></tr>`).join('')}</tbody>
+            </table>` : '<div class="subtitle" style="margin-bottom:10px;">No sold listings for this exact item were returned in this scan.</div>'}
+        `;
+        await loadAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Find Similar Listings';
+      }
+    }
+
+    function renderMonitors() {
+      const mons = fyndData.monitors || [];
+      document.getElementById('monitorsList').innerHTML = mons.map(m => `
+        <div class="verdict-box" style="margin:10px 0;">
+          <div>
+            <strong>${m.query}</strong>
+            <div class="subtitle">Max Price: $${m.max_price} &middot; Min Deal: ${m.min_deal_pct}%</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="secondary small" onclick="toggleMonitor('${m.id}')">${m.active ? 'Active' : 'Paused'}</button>
+            <button class="secondary small" style="color:var(--red);" onclick="removeMonitor('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDirectory() {
+      document.getElementById('fyndDesigners').innerHTML = (fyndData.designers || []).map(d => `<span class="info-chip">${d}</span>`).join('');
+      const s = fyndData.stores || {};
+      const groups = [
+        ['Active Stores (12)', s.active || []],
+        ['Japan Marketplaces (6)', s.japan || []],
+        ['Luxury & Consignment (15)', s.luxury || []],
+        ['Vintage Boutiques (10)', s.vintage || []],
+      ];
+      document.getElementById('fyndStoresGrouped').innerHTML = groups.map(([label, list]) => `
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700;font-size:0.86rem;color:var(--muted);margin-bottom:6px;">${label}</div>
+          <div class="chip-wrap">${list.map(st => `<span class="info-chip">${st}</span>`).join('')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderBrands(brands) {
+      document.getElementById('brandsBody').innerHTML = brands.map(b => {
+        let cls = 'wide';
+        if (b.match_status.includes('Exact')) cls = 'exact';
+        else if (b.match_status.includes('Near')) cls = 'near';
+        else if (b.match_status.includes('Narrower')) cls = 'narrow';
+        return `<tr><td><strong>${b.brand}</strong></td><td style="font-family:var(--mono);">${b.size_30_leg_opening}</td><td><span class="badge ${cls}">${b.match_status}</span></td><td>${b.notes}</td></tr>`;
+      }).join('');
+    }
+
+    function renderStatus(status) {
+      document.getElementById('totalCount').textContent = status.total_listings;
+      document.getElementById('navMatchesCount').textContent = status.total_listings;
+      document.getElementById('blockedCount').textContent = status.rejected_count || 0;
+      document.getElementById('navAlertsCount').textContent = status.unread_alerts || 0;
+      document.getElementById('lastScan').textContent = status.running ? 'Scanning...' : (status.last_scan || 'Pre-seeded');
+      document.getElementById('scanBtn').disabled = status.running;
+      document.getElementById('queryList').innerHTML = (status.queries || []).map(q => `
+        <div class="info-chip"><span>${q}</span><button onclick="removeQuery(${JSON.stringify(q).replace(/"/g, '&quot;')})">&times;</button></div>
+      `).join('');
+      if (status.rejected_log && status.rejected_log.length) {
+        document.getElementById('rejectedLog').innerHTML = status.rejected_log.map(r => `<span class="info-chip" style="border-color:rgba(239,68,68,0.4);color:var(--red);">${r}</span>`).join('');
+      }
+      if (status.settings) {
+        document.getElementById('intervalInput').value = status.settings.scan_interval_seconds || 300;
+        document.getElementById('webhookInput').value = status.settings.discord_webhook_url || '';
+        document.getElementById('geminiInput').value = status.settings.gemini_api_key || '';
+        document.getElementById('serpapiInput').value = status.settings.serpapi_key || '';
+      }
+    }
+
+    async function runPriceCheck() {
+      const btn = document.getElementById('pcBtn');
+      btn.disabled = true;
+      btn.textContent = 'Checking Live Comps...';
+      const payload = {
+        url: document.getElementById('pcUrl').value,
+        title: document.getElementById('pcTitle').value,
+        brand: document.getElementById('pcBrand').value,
+        condition: document.getElementById('pcCondition').value,
+        asking_price: document.getElementById('pcPrice').value,
+      };
+      try {
+        const res = await fetch('/api/price_check', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        const ms = d.market_stats;
+        const deal = d.deal;
+        const diffText = deal.diff_amount !== null
+          ? (deal.diff_amount >= 0 ? `You SAVE $${deal.diff_amount} (${deal.diff_pct}% Deal)` : `You OVERPAY by $${Math.abs(deal.diff_amount)} (${Math.abs(deal.diff_pct)}% Loss)`)
+          : 'Enter asking price to calculate Deal / Loss';
+
+        let gaugeHtml = '';
+        if (ms.min_price && ms.max_price && d.item.asking_price && ms.max_price > ms.min_price) {
+          const pct = Math.max(2, Math.min(98, ((d.item.asking_price - ms.min_price) / (ms.max_price - ms.min_price)) * 100));
+          gaugeHtml = `
+            <div class="gauge-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                <strong>Market Spread Position</strong>
+                <span style="font-family:var(--mono);color:var(--muted);">Ask: $${d.item.asking_price} vs Avg: $${ms.avg_price}</span>
+              </div>
+              <div class="gauge-bar"><div class="gauge-marker" style="left:${pct}%;"></div></div>
+              <div class="gauge-labels"><span>Low $${ms.min_price}</span><span>Avg $${ms.avg_price}</span><span>High $${ms.max_price}</span></div>
+            </div>`;
+        }
+
+        document.getElementById('pcResult').innerHTML = `
+          <div class="verdict-box ${deal.verdict_class}">
+            <div>
+              <div style="font-size:1.15rem;font-weight:800;">${deal.verdict}</div>
+              <div class="subtitle" style="color:var(--text);">${diffText}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.8rem;color:var(--muted);">Item Checked</div>
+              <strong>${d.item.title}</strong> (${d.item.condition})
+            </div>
+          </div>
+          ${gaugeHtml}
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Asking Price</div><div class="val">${d.item.asking_price ? '$' + d.item.asking_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Condition Avg</div><div class="val">${ms.avg_price ? '$' + ms.avg_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Median Price</div><div class="val">${ms.median_price ? '$' + ms.median_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Market Range</div><div class="val">${ms.min_price ? '$' + ms.min_price + '–$' + ms.max_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Live Comps</div><div class="val">${ms.sample_count}</div></div>
+          </div>
+          <div class="subtitle" style="margin-bottom:10px;">Method: ${ms.method} &middot; Query: <code>${d.search_query}</code></div>
+          ${d.comps.length ? `
+            <table>
+              <thead><tr><th>Source</th><th>Comparable Listing</th><th>Condition</th><th>Price</th><th>Link</th></tr></thead>
+              <tbody>
+                ${d.comps.map(c => `<tr>
+                  <td><span class="badge ${c.sold ? 'exact' : 'wide'}">${c.source}</span></td>
+                  <td>${c.title}</td>
+                  <td>${c.condition}</td>
+                  <td style="font-family:var(--mono);"><strong>$${c.price}</strong></td>
+                  <td><a class="open-link" href="${c.url}" target="_blank">View ↗</a></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>` : ''}
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Price Check';
+      }
+    }
+
+    async function runSizeCheck() {
+      const res = await fetch('/api/size_check', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: document.getElementById('scUrl').value, text: document.getElementById('sizeCheckInput').value })
+      });
+      const d = await res.json();
+      document.getElementById('sizeCheckResult').innerHTML = `
+        <div class="verdict-box ${d.overall_pass ? 'exact' : 'narrow'}">
+          <strong>${d.overall_pass ? 'EXACT FIT MATCH (Men\'s Straight/Baggy + 29–31" + 10.0" Hem)' : 'DOES NOT MEET ALL STRICT SPECS'}</strong>
+          <span>${d.title || ''}</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="lbl">Men's Straight/Baggy</div><div class="val">${d.mens_baggy_ok ? 'PASS' : 'FAIL'}</div></div>
+          <div class="stat-box"><div class="lbl">Waist (29"–31")</div><div class="val">${d.waist_match ? d.waist_val + '"' : 'Out / Missing'}</div></div>
+          <div class="stat-box"><div class="lbl">Leg Opening (10.0")</div><div class="val">${d.leg_opening_match ? '10.0" EXACT' : 'Not 10.0"'}</div></div>
+        </div>`;
+    }
+
+    async function runJpSearch() {
+      const res = await fetch('/api/jp_search', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: document.getElementById('jpQuery').value, jpy_price: document.getElementById('jpYen').value })
+      });
+      const d = await res.json();
+      document.getElementById('jpResult').innerHTML = `
+        <div class="stat-row" style="margin-top:12px;">
+          <div class="stat-box"><div class="lbl">JPY Price</div><div class="val">&yen;${d.jpy_price}</div></div>
+          <div class="stat-box"><div class="lbl">USD Estimate</div><div class="val">$${d.usd_estimate}</div></div>
+          <div class="stat-box"><div class="lbl">Est. Landed w/ Proxy</div><div class="val">$${d.with_proxy_shipping_est}</div></div>
+        </div>
+        <div class="chip-wrap">${d.links.map(l => `<a class="open-link" href="${l.url}" target="_blank">${l.name} ↗</a>`).join('')}</div>
+      `;
+    }
+
+    async function runSellerCheck() {
+      const res = await fetch('/api/seller_check', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: document.getElementById('selUrl').value, seller: document.getElementById('selName').value })
+      });
+      const d = await res.json();
+      const cls = d.trust_score >= 75 ? 'exact' : (d.trust_score >= 50 ? 'near' : 'narrow');
+      document.getElementById('sellerResult').innerHTML = `
+        <div class="verdict-box ${cls}">
+          <div><strong>${d.risk_level} (Score: ${d.trust_score}/100)</strong><div class="subtitle">${d.seller} ${d.title ? '· ' + d.title : ''}</div></div>
+        </div>
+        <div class="chip-wrap">${d.flags.map(f => `<span class="info-chip">${f}</span>`).join('')}</div>
+      `;
+    }
+
+    async function triggerScan() { await fetch('/api/scan', { method: 'POST' }); setTimeout(loadAll, 1500); }
+    async function toggleStar(id, target) { await fetch('/api/toggle_star', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, target }) }); await loadAll(); }
+    async function markAlertsRead() { await fetch('/api/alerts/read', { method: 'POST' }); await loadAll(); }
+    async function addMonitor() {
+      await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: document.getElementById('monQuery').value, max_price: document.getElementById('monMaxPrice').value, min_deal_pct: document.getElementById('monMinDeal').value }) });
+      document.getElementById('monQuery').value = ''; await loadAll();
+    }
+    async function toggleMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle', id }) }); await loadAll(); }
+    async function removeMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', id }) }); await loadAll(); }
+    async function addQuery() {
+      const input = document.getElementById('newQueryInput');
+      if (!input.value.trim()) return;
+      await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: input.value.trim() }) });
+      input.value = ''; await loadAll();
+    }
+    async function removeQuery(query) { await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', query }) }); await loadAll(); }
+    async function saveSettings() {
+      await fetch('/api/settings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scan_interval_seconds: document.getElementById('intervalInput').value,
+          discord_webhook_url: document.getElementById('webhookInput').value,
+          gemini_api_key: document.getElementById('geminiInput').value,
+          serpapi_key: document.getElementById('serpapiInput').value
+        })
+      });
+      alert('Settings saved.');
+    }
+
+    loadAll();
+    setInterval(loadAll, 20000);
+  </script>
+</body>
+</html>
