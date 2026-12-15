@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10" Baggy Denim Tracker + Fynd Full Suite</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --sidebar: #11141e;
+      --surface: #151926;
+      --surface-2: #1c2132;
+      --border: #262c40;
+      --text: #eef1f7;
+      --muted: #9099b2;
+      --accent: #5b8cff;
+      --accent-glow: rgba(91, 140, 255, 0.16);
+      --green: #38d399;
+      --green-bg: rgba(56, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      display: flex; min-height: 100vh;
+    }
+    .sidebar {
+      width: 245px; flex-shrink: 0; background: var(--sidebar);
+      border-right: 1px solid var(--border); padding: 20px 14px;
+      display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .brand-logo {
+      font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; padding: 4px 10px 14px;
+      border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .brand-logo span { color: var(--accent); }
+    .nav-label {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); padding: 10px 10px 4px; font-weight: 700;
+    }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 8px; cursor: pointer;
+      color: var(--muted); font-size: 0.88rem; font-weight: 600; transition: 0.15s;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
+    .nav-item.active { background: var(--accent-glow); color: var(--text); border: 1px solid rgba(91,140,255,0.4); }
+    .nav-count {
+      font-size: 0.74rem; background: var(--surface-2); color: var(--text);
+      padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .nav-count.alert { background: var(--red-bg); color: var(--red); border-color: rgba(248,113,113,0.4); }
+
+    .main { flex: 1; padding: 26px 28px 60px; max-width: 1180px; width: 100%; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+    .status-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+
+    button {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 9px 15px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    button.small { padding: 5px 9px; font-size: 0.77rem; border-radius: 6px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    input, select, textarea {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 8px; font-size: 0.87rem; font-family: inherit;
+    }
+    input[type="text"], input[type="number"], input[type="password"], textarea { flex: 1; min-width: 190px; }
+
+    .subpills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .subpill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .subpill.active { background: var(--accent-glow); border-color: var(--accent); color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 15px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .source-tag {
+      font-size: 0.73rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--accent); background: var(--accent-glow);
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .star-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 9px; border-radius: 6px; font-size: 0.82rem;
+    }
+    .star-btn.starred { color: var(--amber); border-color: var(--amber); }
+    .card-title { font-size: 0.98rem; font-weight: 600; color: var(--text); }
+    .specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+      font-size: 0.82rem; color: var(--muted); background: var(--surface-2);
+      padding: 10px; border-radius: 8px;
+    }
+    .specs span strong { color: var(--text); }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; flex-wrap: wrap;
+    }
+    .price { font-size: 1.05rem; font-weight: 700; color: var(--green); }
+    .open-link {
+      color: #fff; background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; padding: 5px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 600;
+    }
+    .open-link:hover { border-color: var(--accent); }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .panel h3 { margin-bottom: 10px; font-size: 1.03rem; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .info-chip {
+      background: var(--surface-2); border: 1px solid var(--border); padding: 6px 10px;
+      border-radius: 999px; font-size: 0.81rem; display: flex; align-items: center; gap: 8px;
+    }
+    .info-chip button { background: transparent; color: var(--red); padding: 0 4px; font-size: 0.9rem; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.77rem; font-weight: 700; display: inline-block; }
+    .badge.exact { background: var(--green-bg); color: var(--green); }
+    .badge.near { background: var(--amber-bg); color: var(--amber); }
+    .badge.wide { background: var(--accent-glow); color: var(--accent); }
+    .badge.narrow { background: var(--red-bg); color: var(--red); }
+
+    .verdict-box {
+      padding: 16px; border-radius: 10px; margin: 14px 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .verdict-box.exact { border-color: rgba(56,211,153,0.45); background: var(--green-bg); }
+    .verdict-box.narrow { border-color: rgba(248,113,113,0.45); background: var(--red-bg); }
+    .verdict-box.near { border-color: rgba(251,191,36,0.45); background: var(--amber-bg); }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); padding: 12px; border-radius: 9px; }
+    .stat-box .lbl { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .hidden { display: none; }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .nav-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-logo">Denim<span>Tracker</span> &times; Fynd</div>
+
+    <div class="nav-label">Denim Fit</div>
+    <div class="nav-item active" onclick="switchTab('listings', this)">
+      <span>10" Baggy Matches</span><span class="nav-count" id="navMatchesCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('brands', this)"><span>Brand Sizing Audit</span></div>
+
+    <div class="nav-label">Fynd Feed &amp; Deals</div>
+    <div class="nav-item" onclick="switchTab('fynd', this)">
+      <span>For You / Feed</span><span class="nav-count" id="navFeedCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('deals', this)">
+      <span>Deals (15%+ Off)</span><span class="nav-count" id="navDealsCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('favorites', this)">
+      <span>Favorites</span><span class="nav-count" id="navFavCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('alerts', this)">
+      <span>Alerts</span><span class="nav-count alert" id="navAlertsCount">0</span>
+    </div>
+
+    <div class="nav-label">Fynd &amp; Visual AI Tools</div>
+    <div class="nav-item" onclick="switchTab('similar', this)">
+      <span>Similar Listings</span><span class="nav-count" id="navSimilarCount">0</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('pricecheck', this)"><span>Price Check</span></div>
+    <div class="nav-item" onclick="switchTab('sizecheck', this)"><span>Size Check</span></div>
+    <div class="nav-item" onclick="switchTab('jp', this)"><span>JP Auctions</span></div>
+    <div class="nav-item" onclick="switchTab('monitors', this)"><span>Monitors</span></div>
+    <div class="nav-item" onclick="switchTab('sellercheck', this)"><span>Seller Check</span></div>
+
+    <div class="nav-label">Directory &amp; Config</div>
+    <div class="nav-item" onclick="switchTab('directory', this)"><span>43 Stores &amp; Designers</span></div>
+    <div class="nav-item" onclick="switchTab('settings', this)"><span>Queries &amp; Settings</span></div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div>
+        <h1 id="pageTitle">10" Baggy Matches</h1>
+        <div class="subtitle">Men's Straight-Leg &amp; Baggy Only &middot; No Women's Clothing &middot; Waist 29"–31" &middot; Strict 10.0" flat</div>
+      </div>
+      <div class="status-bar">
+        <div class="pill">Matches: <strong id="totalCount">0</strong></div>
+        <div class="pill">Scams/Crap Blocked: <strong id="blockedCount">0</strong></div>
+        <div class="pill">Last scan: <strong id="lastScan">Ready</strong></div>
+        <button id="scanBtn" onclick="triggerScan()">Scan Now</button>
+      </div>
+    </header>
+
+    <!-- 10" Baggy Matches -->
+    <section id="tab-listings">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Filter by brand, wash, title..." oninput="renderListings()" />
+        <select id="sourceFilter" onchange="renderListings()"><option value="all">All Sources</option></select>
+      </div>
+      <div class="grid" id="listingsGrid"></div>
+    </section>
+
+    <!-- Fynd Feed -->
+    <section id="tab-fynd" class="hidden">
+      <div class="subpills" id="feedCatPills">
+        <div class="subpill active" onclick="setFeedCat('All', this)">For You (All)</div>
+        <div class="subpill" onclick="setFeedCat('StraightBaggy', this)">Straight / Baggy Denim</div>
+        <div class="subpill" onclick="setFeedCat('Streetwear', this)">Streetwear</div>
+        <div class="subpill" onclick="setFeedCat('Archive', this)">Archive</div>
+        <div class="subpill" onclick="setFeedCat('Vintage', this)">Vintage</div>
+        <div class="subpill" onclick="setFeedCat('Goods', this)">Goods</div>
+        <div class="subpill" onclick="setFeedCat('Bags', this)">Bags</div>
+      </div>
+      <div class="controls">
+        <input type="text" id="fyndSearch" placeholder="Search designer, title, size, store..." oninput="renderFynd()" />
+        <select id="fyndSort" onchange="renderFynd()">
+          <option value="trending">Sort: Trending</option>
+          <option value="deal">Sort: Best Deals</option>
+          <option value="price_asc">Sort: Price Low → High</option>
+          <option value="price_desc">Sort: Price High → Low</option>
+        </select>
+        <select id="fyndSizeFilter" onchange="renderFynd()">
+          <option value="all">All Sizes</option>
+          <option value="fits">Fits You Only</option>
+        </select>
+      </div>
+      <div class="grid" id="fyndGrid"></div>
+    </section>
+
+    <!-- Deals -->
+    <section id="tab-deals" class="hidden">
+      <div class="subpills">
+        <div class="subpill active" onclick="setDealTier('all', this)">All Deals (15%+ Under)</div>
+        <div class="subpill" onclick="setDealTier('steals', this)">Steals (25%+ Under)</div>
+        <div class="subpill" onclick="setDealTier('good', this)">Good Prices (15–24% Under)</div>
+      </div>
+      <div class="grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- Favorites -->
+    <section id="tab-favorites" class="hidden">
+      <div class="grid" id="favGrid"></div>
+    </section>
+
+    <!-- Alerts -->
+    <section id="tab-alerts" class="hidden">
+      <div class="controls">
+        <button class="secondary" onclick="markAlertsRead()">Mark All Read</button>
+      </div>
+      <div class="grid" id="alertsGrid"></div>
+    </section>
+
+    <!-- Similar Listings (Advanced Reverse Image Search) -->
+    <section id="tab-similar" class="hidden">
+      <div class="panel">
+        <h3>Similar Listings — Advanced Reverse Image &amp; Exact-Copy Finder</h3>
+        <p class="subtitle" style="margin-bottom:14px;">Runs Google Lens (SerpAPI if set + live link), Bing Visual Search, Yandex Reverse Image, perceptual dHash image matching, and multi-marketplace exact-item + sold scans. Exact same-size copies are automatically added to the website; if none exist, it tells you honestly.</p>
+        <div class="controls">
+          <input type="text" id="simUrl" placeholder="Paste listing URL (auto-grabs product photo, title, size &amp; price)" />
+          <input type="text" id="simImgUrl" placeholder="Optional: Direct Image URL (.jpg/.png)" />
+        </div>
+        <div class="controls">
+          <input type="text" id="simTitle" placeholder="Item title / model" />
+          <input type="text" id="simBrand" placeholder="Brand" />
+          <input type="text" id="simSize" placeholder="Exact Size (e.g. 30, 32, M)" />
+          <input type="number" id="simPrice" placeholder="Asking Price ($)" />
+          <button id="simBtn" onclick="runSimilarListings()">Find Similar Listings</button>
+        </div>
+        <div id="simResult"></div>
+      </div>
+      <div class="panel">
+        <h3>Exact-Copy Listings Added to Website (<span id="savedSimCount">0</span>)</h3>
+        <div class="grid" id="savedSimGrid"></div>
+      </div>
+    </section>
+
+    <!-- Price Check -->
+    <section id="tab-pricecheck" class="hidden">
+      <div class="panel">
+        <h3>Price Check — Live Market Average &amp; Deal / Loss Calculator</h3>
+        <p class="subtitle" style="margin-bottom:14px;">Paste any listing URL or enter item details below. Grabs the item, pulls live sold + active comps for that exact item &amp; condition, and tells you how much of a deal or loss you're getting.</p>
+        <div class="controls">
+          <input type="text" id="pcUrl" placeholder="Paste listing URL (optional — auto-grabs title, price &amp; condition)" />
+        </div>
+        <div class="controls">
+          <input type="text" id="pcTitle" placeholder="Item title / model (e.g. Number Nine AW04 Pain Denim)" />
+          <input type="text" id="pcBrand" placeholder="Brand (e.g. Number (N)ine, JNCO)" />
+        </div>
+        <div class="controls">
+          <select id="pcCondition">
+            <option value="new">Condition: New with Tags / Deadstock</option>
+            <option value="like_new">Condition: Like New / Gently Used</option>
+            <option value="used" selected>Condition: Used / Good</option>
+            <option value="fair">Condition: Fair / Heavily Worn</option>
+          </select>
+          <input type="number" id="pcPrice" placeholder="Asking Price ($)" />
+          <button id="pcBtn" onclick="runPriceCheck()">Run Price Check</button>
+        </div>
+        <div id="pcResult"></div>
+      </div>
+    </section>
+
+    <!-- Size Check -->
+    <section id="tab-sizecheck" class="hidden">
+      <div class="panel">
+        <h3>Size Check — URL or Measurement Parser</h3>
+        <p class="subtitle" style="margin-bottom:12px;">Paste a listing URL or raw measurements. Checks against Men's Baggy, Waist 29"–31", and strict 10.0" flat leg opening (20" around / 25.4 cm).</p>
+        <div class="controls">
+          <input type="text" id="scUrl" placeholder="Optional: Paste listing URL to auto-grab measurements" />
+        </div>
+        <div class="controls">
+          <textarea id="sizeCheckInput" rows="4" placeholder='Or paste description: Men&#39;s baggy distressed jeans, size 30x32, waist 15", leg opening 10"'></textarea>
+        </div>
+        <button onclick="runSizeCheck()">Check Fit</button>
+        <div id="sizeCheckResult" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- JP Auctions -->
+    <section id="tab-jp" class="hidden">
+      <div class="panel">
+        <h3>Japan Marketplaces &amp; Proxy Estimator</h3>
+        <p class="subtitle" style="margin-bottom:12px;">Search Mercari JP, Yahoo Auctions, Rakuma, PayPay Flea Market, TREFAC, RINKAN, Buyee, and ZenMarket with JPY → USD + proxy shipping estimate.</p>
+        <div class="controls">
+          <input type="text" id="jpQuery" placeholder="Search keyword (e.g. Number Nine denim, Undercover pants, JNCO)" value="Number Nine denim" />
+          <input type="number" id="jpYen" placeholder="Item price in JPY (e.g. 18000)" value="18000" />
+          <button onclick="runJpSearch()">Search JP Markets</button>
+        </div>
+        <div id="jpResult"></div>
+      </div>
+    </section>
+
+    <!-- Monitors -->
+    <section id="tab-monitors" class="hidden">
+      <div class="panel">
+        <h3>Live Keyword &amp; Price-Drop Monitors</h3>
+        <div class="controls">
+          <input type="text" id="monQuery" placeholder="Keyword or designer (e.g. Valabasas baggy 30)" />
+          <input type="number" id="monMaxPrice" placeholder="Max Price ($)" value="250" />
+          <input type="number" id="monMinDeal" placeholder="Min Deal %" value="15" />
+          <button onclick="addMonitor()">Add Monitor</button>
+        </div>
+        <div id="monitorsList"></div>
+      </div>
+    </section>
+
+    <!-- Seller Check -->
+    <section id="tab-sellercheck" class="hidden">
+      <div class="panel">
+        <h3>Seller Check — Photo Reuse &amp; Risk Audit</h3>
+        <div class="controls">
+          <input type="text" id="selUrl" placeholder="Paste listing URL to inspect" />
+          <input type="text" id="selName" placeholder="Or seller handle (optional)" />
+          <button onclick="runSellerCheck()">Check Seller</button>
+        </div>
+        <div id="sellerResult"></div>
+      </div>
+    </section>
+
+    <!-- 43 Stores & 41 Designers -->
+    <section id="tab-directory" class="hidden">
+      <div class="panel">
+        <h3>Fynd Watched Designers (41)</h3>
+        <div class="chip-wrap" id="fyndDesigners"></div>
+      </div>
+      <div class="panel">
+        <h3>Fynd 43 Marketplaces &amp; Boutiques</h3>
+        <div id="fyndStoresGrouped"></div>
+      </div>
+    </section>
+
+    <!-- Brand Sizing Audit -->
+    <section id="tab-brands" class="hidden">
+      <table>
+        <thead>
+          <tr><th>Brand / Model</th><th>Size 30 Leg Opening</th><th>Fit Status</th><th>Notes</th></tr>
+        </thead>
+        <tbody id="brandsBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Queries & Settings -->
+    <section id="tab-settings" class="hidden">
+      <div class="panel">
+        <h3>Active 10" Baggy Search Queries</h3>
+        <div class="controls">
+          <input type="text" id="newQueryInput" placeholder='Add search query (e.g. "jnco low down 30")' />
+          <button onclick="addQuery()">Add Query</button>
+        </div>
+        <div class="chip-wrap" id="queryList"></div>
+      </div>
+      <div class="panel">
+        <h3>Scan Detection: Blocked Scams, Fake Photos &amp; Crap Brands</h3>
+        <p class="subtitle" style="margin-bottom:8px;">Automatically blocks listings under $15 (or below brand resale minimums like $10 Balenciaga/JNCO), reused/tiny/broken photos, replica keywords, and fast-fashion brands (Shein, Temu, Fashion Nova, H&amp;M, etc.).</p>
+        <div class="chip-wrap" id="rejectedLog"><span class="subtitle">No blocked items logged in this session yet.</span></div>
+      </div>
+      <div class="panel">
+        <h3>Scanner, Reverse Image &amp; Alert Settings</h3>
+        <div class="controls">
+          <input type="number" id="intervalInput" min="60" placeholder="Scan interval (seconds)" />
+          <input type="text" id="webhookInput" placeholder="Discord Webhook URL (optional)" />
+          <input type="password" id="geminiInput" placeholder="Gemini API Key (optional)" />
+          <input type="password" id="serpapiInput" placeholder="SerpAPI Key for Google Lens (optional)" />
+          <button onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allListings = [];
+    let fyndData = { feed: [], stores: {}, designers: [], alerts: [], monitors: [], similar_listings: [] };
+    let feedCategory = 'All';
+    let dealTier = 'all';
+
+    const TAB_TITLES = {
+      listings: '10" Baggy Matches',
+      fynd: 'For You / Fynd Feed',
+      deals: 'Deals (15%+ Under Market)',
+      favorites: 'Favorites',
+      alerts: 'Alerts',
+      similar: 'Similar Listings (Reverse Image AI)',
+      pricecheck: 'Price Check',
+      sizecheck: 'Size Check',
+      jp: 'JP Auctions & Proxy Search',
+      monitors: 'Monitors',
+      sellercheck: 'Seller Check',
+      directory: '43 Stores & 41 Designers',
+      brands: 'Brand Sizing Audit',
+      settings: 'Queries & Settings'
+    };
+
+    function switchTab(name, el) {
+      document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+      Object.keys(TAB_TITLES).forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
+      });
+      document.getElementById('pageTitle').textContent = TAB_TITLES[name] || name;
+    }
+
+    function setFeedCat(cat, el) {
+      feedCategory = cat;
+      document.querySelectorAll('#feedCatPills .subpill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderFynd();
+    }
+
+    function setDealTier(tier, el) {
+      dealTier = tier;
+      document.querySelectorAll('#tab-deals .subpill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderDeals();
+    }
+
+    function parsePriceNum(p) {
+      const m = String(p || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : 999999;
+    }
+
+    async function loadAll() {
+      const [listingsRes, brandsRes, statusRes, fyndRes] = await Promise.all([
+        fetch('/api/listings'), fetch('/api/brands'), fetch('/api/status'), fetch('/api/fynd')
+      ]);
+      allListings = await listingsRes.json();
+      const brands = await brandsRes.json();
+      const status = await statusRes.json();
+      fyndData = await fyndRes.json();
+
+      populateSourceFilter();
+      renderListings();
+      renderFynd();
+      renderDeals();
+      renderFavorites();
+      renderAlerts();
+      renderMonitors();
+      renderSavedSimilar();
+      renderDirectory();
+      renderBrands(brands);
+      renderStatus(status);
+    }
+
+    function populateSourceFilter() {
+      const sel = document.getElementById('sourceFilter');
+      const current = sel.value;
+      const sources = [...new Set(allListings.map(i => i.source))];
+      sel.innerHTML = '<option value="all">All Sources</option>' + sources.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (sources.includes(current)) sel.value = current;
+    }
+
+    function quickPriceCheck(url, title, brand, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-item').forEach(n => { if (n.textContent.includes('Price Check')) nav = n; });
+      switchTab('pricecheck', nav);
+      document.getElementById('pcUrl').value = url || '';
+      document.getElementById('pcTitle').value = title || '';
+      document.getElementById('pcBrand').value = brand || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('pcPrice').value = num < 999999 ? num : '';
+      runPriceCheck();
+    }
+
+    function quickSimilarListings(url, title, brand, size, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-item').forEach(n => { if (n.textContent.includes('Similar Listings')) nav = n; });
+      switchTab('similar', nav);
+      document.getElementById('simUrl').value = url || '';
+      document.getElementById('simImgUrl').value = '';
+      document.getElementById('simTitle').value = title || '';
+      document.getElementById('simBrand').value = brand || '';
+      document.getElementById('simSize').value = size || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('simPrice').value = num < 999999 ? num : '';
+      runSimilarListings();
+    }
+
+    function renderListings() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const src = document.getElementById('sourceFilter').value;
+      const filtered = allListings.filter(item => {
+        if (src !== 'all' && item.source !== src) return false;
+        if (q && !`${item.title} ${item.wash} ${item.style} ${item.source}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('listingsGrid').innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="card-top">
+            <span class="source-tag">${item.source}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${item.deal_pct ? `<span class="badge exact">-${item.deal_pct}% OFF</span>` : ''}
+              <button class="star-btn ${item.starred ? 'starred' : ''}" onclick="toggleStar('${item.id}','listings')">${item.starred ? '★ Saved' : '☆ Save'}</button>
+            </div>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="specs">
+            <span>Waist: <strong>${item.waist}</strong></span>
+            <span>Inseam: <strong>${item.inseam}</strong></span>
+            <span>Hem: <strong>${item.leg_opening}</strong></span>
+            <span>Wash: <strong>${item.wash}</strong></span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="price">${item.price}</span>
+              ${item.market_avg ? `<span style="color:var(--muted);text-decoration:line-through;font-size:0.84rem;margin-left:6px;">$${item.market_avg}</span>` : ''}
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(item.url)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.source)}, ${JSON.stringify(item.waist)}, ${JSON.stringify(item.price)})'>Similar Listings</button>
+              <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(item.url)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.source)}, ${JSON.stringify(item.price)})'>Price Check</button>
+              <a class="open-link" href="${item.url}" target="_blank" rel="noopener">View ↗</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFyndCard(i) {
+      const tagClass = i.tag.includes('Not') || i.tag.includes('warning') ? 'near' : 'exact';
+      return `
+        <div class="card">
+          <div class="card-top">
+            <span class="source-tag">${i.brand} &middot; ${i.category || 'Feed'}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${i.deal_pct ? `<span class="badge exact">-${i.deal_pct}% vs market</span>` : ''}
+              <button class="star-btn ${i.starred ? 'starred' : ''}" onclick="toggleStar('${i.id}','fynd')">${i.starred ? '★' : '☆'}</button>
+            </div>
+          </div>
+          <div class="card-title">${i.title}</div>
+          <div><span class="badge ${tagClass}">${i.tag}</span></div>
+          <div class="specs">
+            <span>Size: <strong>${i.size}</strong></span>
+            <span>Store: <strong>${i.source}</strong></span>
+            <span>Market Avg: <strong>${i.market_avg ? '$' + i.market_avg : 'N/A'}</strong></span>
+            <span>Deal: <strong>${i.deal_pct ? '-' + i.deal_pct + '%' : 'Market'}</strong></span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="price">${i.price}</span>
+              ${i.market_avg && i.deal_pct ? `<span style="color:var(--muted);text-decoration:line-through;font-size:0.84rem;margin-left:6px;">$${i.market_avg}</span>` : ''}
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(i.url)}, ${JSON.stringify(i.title)}, ${JSON.stringify(i.brand)}, ${JSON.stringify(i.size)}, ${JSON.stringify(i.price)})'>Similar</button>
+              <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(i.url)}, ${JSON.stringify(i.title)}, ${JSON.stringify(i.brand)}, ${JSON.stringify(i.price)})'>Price Check</button>
+              <a class="open-link" href="${i.url}" target="_blank" rel="noopener">Open ↗</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFynd() {
+      const q = (document.getElementById('fyndSearch').value || '').toLowerCase();
+      const sortBy = document.getElementById('fyndSort').value;
+      const sizeF = document.getElementById('fyndSizeFilter').value;
+
+      let items = (fyndData.feed || []).filter(i => {
+        if (feedCategory === 'StraightBaggy') {
+          const t = (i.title + ' ' + i.brand).toLowerCase();
+          if (!/(denim|jeans|pants|baggy|straight|wide|relaxed)/.test(t)) return false;
+        } else if (feedCategory !== 'All' && i.category !== feedCategory) return false;
+        if (sizeF === 'fits' && String(i.tag).includes('Not your size')) return false;
+        if (q && !`${i.brand} ${i.title} ${i.size} ${i.source}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sortBy === 'deal') items.sort((a, b) => (b.deal_pct || 0) - (a.deal_pct || 0));
+      else if (sortBy === 'price_asc') items.sort((a, b) => parsePriceNum(a.price) - parsePriceNum(b.price));
+      else if (sortBy === 'price_desc') items.sort((a, b) => parsePriceNum(b.price) - parsePriceNum(a.price));
+
+      document.getElementById('fyndGrid').innerHTML = items.map(renderFyndCard).join('');
+      document.getElementById('navFeedCount').textContent = (fyndData.feed || []).length;
+    }
+
+    function renderDeals() {
+      const deals = (fyndData.feed || []).filter(i => {
+        const d = i.deal_pct || 0;
+        if (dealTier === 'steals') return d >= 25;
+        if (dealTier === 'good') return d >= 15 && d < 25;
+        return d >= 15;
+      });
+      document.getElementById('dealsGrid').innerHTML = deals.map(renderFyndCard).join('') || '<div class="panel">No deals in this tier yet.</div>';
+      document.getElementById('navDealsCount').textContent = (fyndData.feed || []).filter(i => (i.deal_pct || 0) >= 15).length;
+    }
+
+    function renderFavorites() {
+      const favListings = allListings.filter(i => i.starred).map(item => `
+        <div class="card">
+          <div class="card-top"><span class="source-tag">${item.source} (10" Match)</span><button class="star-btn starred" onclick="toggleStar('${item.id}','listings')">★</button></div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-footer"><span class="price">${item.price}</span><a class="open-link" href="${item.url}" target="_blank">View ↗</a></div>
+        </div>
+      `);
+      const favFynd = (fyndData.feed || []).filter(i => i.starred).map(renderFyndCard);
+      const combined = [...favListings, ...favFynd];
+      document.getElementById('favGrid').innerHTML = combined.join('') || '<div class="panel">No favorites yet — click ☆ on any listing to save it here.</div>';
+      document.getElementById('navFavCount').textContent = combined.length;
+    }
+
+    function renderAlerts() {
+      const alerts = fyndData.alerts || [];
+      document.getElementById('alertsGrid').innerHTML = alerts.map(a => `
+        <div class="card">
+          <div class="card-top">
+            <span class="source-tag">${a.type}</span>
+            <span class="badge ${a.read ? 'wide' : 'exact'}">${a.read ? 'Read' : 'New'}</span>
+          </div>
+          <div class="card-title">${a.title}</div>
+          <div class="specs">
+            <span>Brand/Source: <strong>${a.brand}</strong></span>
+            <span>Time: <strong>${a.time}</strong></span>
+            <span>Asking: <strong>${a.price}</strong></span>
+            <span>Market: <strong>${a.market_avg}</strong></span>
+          </div>
+          <div class="card-footer">
+            <button class="secondary small" onclick='quickSimilarListings(${JSON.stringify(a.url)}, ${JSON.stringify(a.title)}, ${JSON.stringify(a.brand)}, "", ${JSON.stringify(a.price)})'>Similar</button>
+            <button class="secondary small" onclick='quickPriceCheck(${JSON.stringify(a.url)}, ${JSON.stringify(a.title)}, ${JSON.stringify(a.brand)}, ${JSON.stringify(a.price)})'>Price Check</button>
+            <a class="open-link" href="${a.url}" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSavedSimilar() {
+      const items = fyndData.similar_listings || [];
+      document.getElementById('savedSimCount').textContent = items.length;
+      document.getElementById('navSimilarCount').textContent = items.length;
+      document.getElementById('savedSimGrid').innerHTML = items.map(c => `
+        <div class="card">
+          <div class="card-top">
+            <span class="source-tag">${c.source}</span>
+            <span class="badge exact">${c.visual_score ? c.visual_score + '% Visual' : c.text_score + '% Match'}</span>
+          </div>
+          <div class="card-title">${c.title}</div>
+          <div class="specs">
+            <span>Size: <strong>${c.size}</strong></span>
+            <span>Condition: <strong>${c.condition}</strong></span>
+          </div>
+          <div class="card-footer">
+            <span class="price">${c.price}</span>
+            <a class="open-link" href="${c.url}" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      `).join('') || '<div class="subtitle">No exact copies added yet. Click "Similar Listings" on any item or paste a URL above.</div>';
+    }
+
+    async function runSimilarListings() {
+      const btn = document.getElementById('simBtn');
+      btn.disabled = true;
+      btn.textContent = 'Running Reverse Image & Marketplace Scan...';
+      try {
+        const res = await fetch('/api/similar_listings', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: document.getElementById('simUrl').value,
+            image_url: document.getElementById('simImgUrl').value,
+            title: document.getElementById('simTitle').value,
+            brand: document.getElementById('simBrand').value,
+            size: document.getElementById('simSize').value,
+            asking_price: document.getElementById('simPrice').value,
+          })
+        });
+        const d = await res.json();
+        const ps = d.price_summary;
+        const activeRange = ps.active_min ? `$${ps.active_min} – $${ps.active_max}` : 'None found';
+        const soldRange = ps.sold_min ? `$${ps.sold_min} – $${ps.sold_max}` : 'None found';
+
+        document.getElementById('simResult').innerHTML = `
+          <div class="verdict-box ${d.found_exact_same_size ? 'exact' : 'near'}">
+            <div>
+              <strong>${d.status_message}</strong>
+              <div class="subtitle" style="color:var(--text);margin-top:4px;">Target: ${d.target.title} (Size: ${d.target.size}) ${d.target.dhash_ready ? '· Perceptual dHash Active' : ''}</div>
+            </div>
+            <span class="badge ${ps.upcharge_class}">${ps.upcharge_verdict}</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Active Price Range</div><div class="val">${activeRange}</div></div>
+            <div class="stat-box"><div class="lbl">Active Avg</div><div class="val">${ps.active_avg ? '$' + ps.active_avg : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Price Range</div><div class="val">${soldRange}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Avg</div><div class="val">${ps.sold_avg ? '$' + ps.sold_avg : 'N/A'}</div></div>
+          </div>
+          ${d.reverse_links.length ? `
+            <div style="margin-bottom:14px;">
+              <span class="subtitle" style="margin-right:8px;">Direct Reverse Image Engines:</span>
+              ${d.reverse_links.map(l => `<a class="open-link" href="${l.url}" target="_blank" style="margin-right:6px;">${l.name} ↗</a>`).join('')}
+            </div>` : ''}
+          ${d.sold_comps.length ? `
+            <h4 style="margin:12px 0 8px;">Sold Listings Found (Upcharge Proof)</h4>
+            <table style="margin-bottom:14px;">
+              <thead><tr><th>Source</th><th>Sold Item</th><th>Price</th><th>Link</th></tr></thead>
+              <tbody>${d.sold_comps.map(c => `<tr><td><span class="badge exact">${c.source}</span></td><td>${c.title}</td><td><strong>$${c.price_num}</strong></td><td><a class="open-link" href="${c.url}" target="_blank">View ↗</a></td></tr>`).join('')}</tbody>
+            </table>` : '<div class="subtitle" style="margin-bottom:10px;">No sold listings for this exact item were returned in this scan.</div>'}
+        `;
+        await loadAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Find Similar Listings';
+      }
+    }
+
+    function renderMonitors() {
+      const mons = fyndData.monitors || [];
+      document.getElementById('monitorsList').innerHTML = mons.map(m => `
+        <div class="verdict-box" style="margin:10px 0;">
+          <div>
+            <strong>${m.query}</strong>
+            <div class="subtitle">Max Price: $${m.max_price} &middot; Min Deal: ${m.min_deal_pct}%</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="secondary small" onclick="toggleMonitor('${m.id}')">${m.active ? 'Active' : 'Paused'}</button>
+            <button class="secondary small" style="color:var(--red);" onclick="removeMonitor('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDirectory() {
+      document.getElementById('fyndDesigners').innerHTML = (fyndData.designers || []).map(d => `<span class="info-chip">${d}</span>`).join('');
+      const s = fyndData.stores || {};
+      const groups = [
+        ['Active Stores (12)', s.active || []],
+        ['Japan Marketplaces (6)', s.japan || []],
+        ['Luxury & Consignment (15)', s.luxury || []],
+        ['Vintage Boutiques (10)', s.vintage || []],
+      ];
+      document.getElementById('fyndStoresGrouped').innerHTML = groups.map(([label, list]) => `
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--muted);margin-bottom:6px;">${label}</div>
+          <div class="chip-wrap">${list.map(st => `<span class="info-chip">${st}</span>`).join('')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderBrands(brands) {
+      document.getElementById('brandsBody').innerHTML = brands.map(b => {
+        let cls = 'wide';
+        if (b.match_status.includes('Exact')) cls = 'exact';
+        else if (b.match_status.includes('Near')) cls = 'near';
+        else if (b.match_status.includes('Narrower')) cls = 'narrow';
+        return `<tr><td><strong>${b.brand}</strong></td><td>${b.size_30_leg_opening}</td><td><span class="badge ${cls}">${b.match_status}</span></td><td>${b.notes}</td></tr>`;
+      }).join('');
+    }
+
+    function renderStatus(status) {
+      document.getElementById('totalCount').textContent = status.total_listings;
+      document.getElementById('blockedCount').textContent = status.rejected_count || 0;
+      if (status.rejected_log && status.rejected_log.length) {
+        document.getElementById('rejectedLog').innerHTML = status.rejected_log.map(r => `<span class="info-chip" style="border-color:rgba(248,113,113,0.4);color:var(--red);">${r}</span>`).join('');
+      }
+      document.getElementById('navMatchesCount').textContent = status.total_listings;
+      document.getElementById('navAlertsCount').textContent = status.unread_alerts || 0;
+      document.getElementById('lastScan').textContent = status.running ? 'Scanning...' : (status.last_scan || 'Pre-seeded');
+      document.getElementById('scanBtn').disabled = status.running;
+      document.getElementById('queryList').innerHTML = (status.queries || []).map(q => `
+        <div class="info-chip"><span>${q}</span><button onclick="removeQuery(${JSON.stringify(q).replace(/"/g, '&quot;')})">&times;</button></div>
+      `).join('');
+      if (status.settings) {
+        document.getElementById('intervalInput').value = status.settings.scan_interval_seconds || 300;
+        document.getElementById('webhookInput').value = status.settings.discord_webhook_url || '';
+        document.getElementById('geminiInput').value = status.settings.gemini_api_key || '';
+        document.getElementById('serpapiInput').value = status.settings.serpapi_key || '';
+      }
+    }
+
+    async function runPriceCheck() {
+      const btn = document.getElementById('pcBtn');
+      btn.disabled = true;
+      btn.textContent = 'Checking Live Comps...';
+      const payload = {
+        url: document.getElementById('pcUrl').value,
+        title: document.getElementById('pcTitle').value,
+        brand: document.getElementById('pcBrand').value,
+        condition: document.getElementById('pcCondition').value,
+        asking_price: document.getElementById('pcPrice').value,
+      };
+      try {
+        const res = await fetch('/api/price_check', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        const ms = d.market_stats;
+        const deal = d.deal;
+        const diffText = deal.diff_amount !== null
+          ? (deal.diff_amount >= 0 ? `You SAVE $${deal.diff_amount} (${deal.diff_pct}% Deal)` : `You OVERPAY by $${Math.abs(deal.diff_amount)} (${Math.abs(deal.diff_pct)}% Loss)`)
+          : 'Enter asking price to calculate Deal / Loss';
+
+        document.getElementById('pcResult').innerHTML = `
+          <div class="verdict-box ${deal.verdict_class}">
+            <div>
+              <div style="font-size:1.15rem;font-weight:800;">${deal.verdict}</div>
+              <div class="subtitle" style="color:var(--text);">${diffText}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.82rem;color:var(--muted);">Item Checked</div>
+              <strong>${d.item.title}</strong> (${d.item.condition})
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Asking Price</div><div class="val">${d.item.asking_price ? '$' + d.item.asking_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Condition Market Avg</div><div class="val">${ms.avg_price ? '$' + ms.avg_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Median Price</div><div class="val">${ms.median_price ? '$' + ms.median_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Market Range</div><div class="val">${ms.min_price ? '$' + ms.min_price + '–$' + ms.max_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Live Comps Found</div><div class="val">${ms.sample_count}</div></div>
+          </div>
+          <div class="subtitle" style="margin-bottom:10px;">Method: ${ms.method} &middot; Query: <code>${d.search_query}</code></div>
+          ${d.comps.length ? `
+            <table>
+              <thead><tr><th>Source</th><th>Comparable Listing</th><th>Condition</th><th>Price</th><th>Link</th></tr></thead>
+              <tbody>
+                ${d.comps.map(c => `<tr>
+                  <td><span class="badge ${c.sold ? 'exact' : 'wide'}">${c.source}</span></td>
+                  <td>${c.title}</td>
+                  <td>${c.condition}</td>
+                  <td><strong>$${c.price}</strong></td>
+                  <td><a class="open-link" href="${c.url}" target="_blank">View ↗</a></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>` : ''}
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Price Check';
+      }
+    }
+
+    async function runSizeCheck() {
+      const res = await fetch('/api/size_check', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: document.getElementById('scUrl').value, text: document.getElementById('sizeCheckInput').value })
+      });
+      const d = await res.json();
+      document.getElementById('sizeCheckResult').innerHTML = `
+        <div class="verdict-box ${d.overall_pass ? 'exact' : 'narrow'}">
+          <strong>${d.overall_pass ? 'EXACT FIT MATCH (Men\'s Baggy + 29–31" + 10.0" Hem)' : 'DOES NOT MEET ALL STRICT SPECS'}</strong>
+          <span>${d.title || ''}</span>
+        </div>
+        <div class="specs">
+          <span>Men's Baggy Fit: <strong>${d.mens_baggy_ok ? 'PASS' : 'FAIL'}</strong></span>
+          <span>Waist (29"–31"): <strong>${d.waist_match ? d.waist_val + '"' : 'Not found / Out of range'}</strong></span>
+          <span>Leg Opening (10.0"): <strong>${d.leg_opening_match ? '10.0" EXACT MATCH' : 'Not 10.0"'}</strong></span>
+        </div>`;
+    }
+
+    async function runJpSearch() {
+      const res = await fetch('/api/jp_search', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: document.getElementById('jpQuery').value, jpy_price: document.getElementById('jpYen').value })
+      });
+      const d = await res.json();
+      document.getElementById('jpResult').innerHTML = `
+        <div class="stat-row" style="margin-top:12px;">
+          <div class="stat-box"><div class="lbl">JPY Price</div><div class="val">&yen;${d.jpy_price}</div></div>
+          <div class="stat-box"><div class="lbl">USD Estimate</div><div class="val">$${d.usd_estimate}</div></div>
+          <div class="stat-box"><div class="lbl">Est. Landed w/ Proxy &amp; Ship</div><div class="val">$${d.with_proxy_shipping_est}</div></div>
+        </div>
+        <div class="chip-wrap">${d.links.map(l => `<a class="open-link" href="${l.url}" target="_blank">${l.name} ↗</a>`).join('')}</div>
+      `;
+    }
+
+    async function runSellerCheck() {
+      const res = await fetch('/api/seller_check', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: document.getElementById('selUrl').value, seller: document.getElementById('selName').value })
+      });
+      const d = await res.json();
+      const cls = d.trust_score >= 75 ? 'exact' : (d.trust_score >= 50 ? 'near' : 'narrow');
+      document.getElementById('sellerResult').innerHTML = `
+        <div class="verdict-box ${cls}">
+          <div><strong>${d.risk_level} (Score: ${d.trust_score}/100)</strong><div class="subtitle">${d.seller} ${d.title ? '· ' + d.title : ''}</div></div>
+        </div>
+        <div class="chip-wrap">${d.flags.map(f => `<span class="info-chip">${f}</span>`).join('')}</div>
+      `;
+    }
+
+    async function triggerScan() { await fetch('/api/scan', { method: 'POST' }); setTimeout(loadAll, 1500); }
+    async function toggleStar(id, target) { await fetch('/api/toggle_star', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, target }) }); await loadAll(); }
+    async function markAlertsRead() { await fetch('/api/alerts/read', { method: 'POST' }); await loadAll(); }
+    async function addMonitor() {
+      await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: document.getElementById('monQuery').value, max_price: document.getElementById('monMaxPrice').value, min_deal_pct: document.getElementById('monMinDeal').value }) });
+      document.getElementById('monQuery').value = ''; await loadAll();
+    }
+    async function toggleMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle', id }) }); await loadAll(); }
+    async function removeMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', id }) }); await loadAll(); }
+    async function addQuery() {
+      const input = document.getElementById('newQueryInput');
+      if (!input.value.trim()) return;
+      await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: input.value.trim() }) });
+      input.value = ''; await loadAll();
+    }
+    async function removeQuery(query) { await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', query }) }); await loadAll(); }
+    async function saveSettings() {
+      await fetch('/api/settings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scan_interval_seconds: document.getElementById('intervalInput').value,
+          discord_webhook_url: document.getElementById('webhookInput').value,
+          gemini_api_key: document.getElementById('geminiInput').value,
+          serpapi_key: document.getElementById('serpapiInput').value
+        })
+      });
+      alert('Settings saved.');
+    }
+
+    loadAll();
+    setInterval(loadAll, 20000);
+  </script>
+</body>
+</html>
