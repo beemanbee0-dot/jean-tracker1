@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNATCHER — Men's Archive, Straight &amp; Baggy Denim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-2: #efefef;
+      --border: #e5e5e5;
+      --text: #111111;
+      --muted: #666666;
+      --dim: #999999;
+      --sale: #d92d20;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --red-bg: #fef2f2;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grailed-style Clean Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .search-wrap {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 7px 12px; border-radius: 4px; width: 100%; max-width: 320px;
+    }
+    .search-wrap input {
+      border: none; background: transparent; outline: none;
+      font-size: 0.84rem; width: 100%; color: var(--text);
+    }
+
+    .brand-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .top-right {
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .icon-link {
+      cursor: pointer; font-weight: 600; color: var(--text);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .scan-btn {
+      background: #111111; color: #ffffff; border: none;
+      padding: 7px 14px; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+      border-radius: 3px;
+    }
+    .scan-btn:hover { background: #333333; }
+    .scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Horizontal Category Nav */
+    .subnav {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-top: 1px solid var(--border);
+    }
+    .subnav::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      padding: 10px 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 24px 80px;
+    }
+
+    /* Grailed Editorial Hero Grid (1 large left + 2 stacked right) */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-main {
+      position: relative;
+      background: #ececef;
+      color: #fff;
+      min-height: 320px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+    }
+    .hero-main::after, .hero-side-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.34) 55%, rgba(17,17,17,0.06) 100%);
+      z-index: 1;
+    }
+    .hero-main img, .hero-side-card img, .hero-main svg, .hero-side-card svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .hero-main:hover img, .hero-side-card:hover img, .hero-main:hover svg, .hero-side-card:hover svg { transform: scale(1.03); }
+    .hero-overlay { position: relative; z-index: 2; max-width: 480px; }
+    .hero-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e4e4e7; margin-bottom: 6px; }
+    .hero-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.18; margin-bottom: 10px; }
+    .hero-cta {
+      display: inline-block; background: #fff; color: #111;
+      padding: 7px 14px; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+    .hero-side-card {
+      position: relative; background: #ececef; color: #fff;
+      padding: 20px; display: flex; align-items: flex-end; cursor: pointer; overflow: hidden;
+    }
+
+    /* Grailed Browse Layout: Left Filter Rail + 4-Column Borderless Product Grid */
+    .browse-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .filter-rail { position: sticky; top: 105px; }
+    .rail-group { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .rail-title {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 10px; color: var(--text);
+    }
+    .rail-opt {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: var(--muted); padding: 4px 0; cursor: pointer;
+    }
+    .rail-opt:hover, .rail-opt.active { color: var(--text); font-weight: 600; }
+
+    .feed-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; font-size: 0.82rem; color: var(--muted);
+    }
+    .feed-bar select {
+      border: 1px solid var(--border); background: #fff; padding: 6px 10px;
+      font-size: 0.8rem; font-family: var(--sans); color: var(--text);
+    }
+
+    /* Ultra-Clean Grailed Product Card (ZERO clutter on front) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 18px;
+    }
+    .g-card { cursor: pointer; display: flex; flex-direction: column; }
+    .g-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .g-media img, .g-media svg {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.28s ease;
+    }
+    .g-card:hover .g-media img, .g-card:hover .g-media svg { transform: scale(1.03); }
+
+    .g-deal-tag {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--sale); color: #fff;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+      padding: 3px 7px; letter-spacing: 0.03em;
+    }
+    .g-brand-dot {
+      position: absolute; bottom: 8px; left: 8px;
+      background: rgba(255, 255, 255, 0.94); color: #111;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em;
+      padding: 3px 7px; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .g-row1 {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; font-weight: 700; color: var(--text); margin-bottom: 2px;
+    }
+    .g-size { font-weight: 500; color: var(--muted); }
+    .g-title {
+      font-size: 0.82rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .g-row3 {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .g-prices { display: flex; align-items: baseline; gap: 6px; font-size: 0.84rem; font-weight: 700; }
+    .g-price-sale { color: var(--sale); }
+    .g-price-old { color: var(--dim); text-decoration: line-through; font-weight: 400; font-size: 0.78rem; }
+    .g-heart {
+      background: none; border: none; cursor: pointer; font-size: 1rem;
+      color: var(--dim); padding: 2px 4px; line-height: 1;
+    }
+    .g-heart.starred { color: var(--sale); }
+
+    /* Tools & Tables (Clean Light Editorial) */
+    .panel { border: 1px solid var(--border); background: #fff; padding: 24px; margin-bottom: 20px; border-radius: 4px; }
+    .panel h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 0.84rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .controls input, .controls select, .controls textarea {
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 10px 12px; font-size: 0.85rem; font-family: var(--sans);
+      color: var(--text); flex: 1; min-width: 180px; outline: none;
+    }
+    .controls input:focus, .controls textarea:focus { border-color: #111; background: #fff; }
+    .btn {
+      background: #111; color: #fff; border: none; padding: 10px 18px;
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; cursor: pointer;
+    }
+    .btn:hover { background: #333; }
+    .btn.secondary { background: #fff; color: #111; border: 1px solid var(--border); }
+    .btn.secondary:hover { border-color: #111; }
+
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); background: #fff; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+    th { background: var(--surface); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+    .badge { padding: 3px 8px; font-size: 0.72rem; font-weight: 700; font-family: var(--mono); display: inline-block; border-radius: 3px; }
+    .badge.exact { background: var(--green-bg); color: var(--green); }
+    .badge.near { background: var(--amber-bg); color: var(--amber); }
+    .badge.wide { background: var(--surface-2); color: var(--text); }
+    .badge.narrow { background: var(--red-bg); color: var(--sale); }
+
+    .verdict-box {
+      padding: 16px; border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0;
+    }
+    .verdict-box.exact { background: var(--green-bg); border-color: #a7f3d0; }
+    .verdict-box.narrow { background: var(--red-bg); border-color: #fecaca; }
+    .verdict-box.near { background: var(--amber-bg); border-color: #fde68a; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--border); padding: 12px; background: var(--surface); }
+    .stat-box .lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    .stat-box .val { font-family: var(--mono); font-size: 1.12rem; font-weight: 700; margin-top: 2px; }
+
+    .gauge-wrap { border: 1px solid var(--border); padding: 14px; margin-bottom: 14px; }
+    .gauge-bar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #059669 0%, #d97706 50%, #d92d20 100%); margin: 10px 0 6px; }
+    .gauge-marker { position: absolute; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: #111; border: 2px solid #fff; transform: translateX(-50%); }
+    .gauge-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .info-chip { background: var(--surface); border: 1px solid var(--border); padding: 5px 10px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px; }
+    .info-chip button { background: none; border: none; color: var(--sale); cursor: pointer; }
+
+    /* Product Detail Modal (All specs, measurements, Price Check, Similar Listings live HERE) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-card {
+      background: #fff; max-width: 820px; width: 100%; border-radius: 4px;
+      overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-media { background: var(--surface); min-height: 360px; display: flex; align-items: center; justify-content: center; }
+    .modal-media img, .modal-media svg { width: 100%; height: 100%; object-fit: cover; }
+    .modal-info { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-specs-table { border-top: 1px solid var(--border); padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.82rem; }
+    .modal-specs-table span { color: var(--muted); }
+    .modal-specs-table strong { color: var(--text); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .browse-layout { grid-template-columns: 1fr; }
+      .filter-rail { display: none; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .topbar { grid-template-columns: 1fr; text-align: center; }
+      .top-left, .top-right { justify-content: center; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+      .modal-card { grid-template-columns: 1fr; }
+    }
+
+    /* Smooth Grailed-grade motion & micro-interactions */
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html { scroll-behavior: smooth; }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .tab-panel:not(.hidden) { animation: tabFadeIn 0.32s var(--ease) both; }
+    .nav-tab { transition: color 0.2s var(--ease), border-color 0.25s var(--ease), transform 0.15s var(--ease); }
+    .nav-tab:active { transform: scale(0.97); }
+    .rail-opt { transition: color 0.18s var(--ease), transform 0.18s var(--ease); }
+    .rail-opt:hover { transform: translateX(3px); }
+    .g-card {
+      transition: transform 0.32s var(--ease);
+      animation: cardReveal 0.42s var(--ease) both;
+    }
+    .g-card:nth-child(1) { animation-delay: 0.02s; }
+    .g-card:nth-child(2) { animation-delay: 0.05s; }
+    .g-card:nth-child(3) { animation-delay: 0.08s; }
+    .g-card:nth-child(4) { animation-delay: 0.11s; }
+    .g-card:nth-child(5) { animation-delay: 0.14s; }
+    .g-card:nth-child(6) { animation-delay: 0.17s; }
+    .g-card:nth-child(7) { animation-delay: 0.20s; }
+    .g-card:nth-child(8) { animation-delay: 0.23s; }
+    .g-card:hover { transform: translateY(-3px); }
+    .g-media { transition: box-shadow 0.35s var(--ease); }
+    .g-card:hover .g-media { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
+    .g-media img, .g-media svg { transition: transform 0.48s var(--ease); }
+    .g-card:hover .g-media img, .g-card:hover .g-media svg { transform: scale(1.045); }
+    .g-heart { transition: transform 0.2s var(--ease), color 0.2s var(--ease); }
+    .g-heart:hover { transform: scale(1.18); color: var(--text); }
+    .g-heart.starred { animation: heartPop 0.32s var(--ease); }
+    .hero-main, .hero-side-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .hero-main:hover, .hero-side-card:hover { box-shadow: 0 14px 32px rgba(0,0,0,0.12); }
+    .hero-cta { transition: background 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease); }
+    .hero-main:hover .hero-cta { background: #111; color: #fff; transform: translateX(3px); }
+    .btn, .scan-btn, .info-chip { transition: all 0.22s var(--ease); }
+    .btn:active, .scan-btn:active { transform: scale(0.97); }
+    .info-chip:hover { border-color: #111; transform: translateY(-1px); }
+    .modal-backdrop:not(.hidden) { animation: modalBackdropIn 0.24s var(--ease) both; }
+    .modal-backdrop:not(.hidden) .modal-card { animation: modalCardIn 0.32s var(--ease) both; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="top-left">
+        <div class="search-wrap">
+          <span style="color:var(--dim);">&#x2315;</span>
+          <input type="text" id="globalSearchInput" placeholder="Search denim, designers, deals..." oninput="handleGlobalSearch()" />
+        </div>
+      </div>
+      <div class="brand-wordmark" onclick="switchTab('listings', document.querySelector('.nav-tab'))">SNATCHER</div>
+      <div class="top-right">
+        <span class="icon-link" onclick="switchTab('favorites')">♡ <span id="navFavCount">0</span></span>
+        <span class="icon-link" onclick="switchTab('alerts')">Alerts (<span id="navAlertsCount">0</span>)</span>
+        <span style="font-family:var(--mono);font-size:0.72rem;" id="blockedText">0 Scams Filtered</span>
+        <button class="scan-btn" id="scanBtn" onclick="triggerScan()">Scan</button>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <div class="nav-tab active" onclick="switchTab('listings', this)">10" Straight &amp; Baggy</div>
+      <div class="nav-tab" onclick="switchTab('fynd', this)">For You</div>
+      <div class="nav-tab" onclick="switchTab('deals', this)">Deals</div>
+      <div class="nav-tab" onclick="switchTab('similar', this)">Similar AI</div>
+      <div class="nav-tab" onclick="switchTab('pricecheck', this)">Price Check</div>
+      <div class="nav-tab" onclick="switchTab('sizecheck', this)">Size Check</div>
+      <div class="nav-tab" onclick="switchTab('jp', this)">JP Auctions</div>
+      <div class="nav-tab" onclick="switchTab('monitors', this)">Monitors</div>
+      <div class="nav-tab" onclick="switchTab('sellercheck', this)">Seller Check</div>
+      <div class="nav-tab" onclick="switchTab('directory', this)">85 Stores</div>
+      <div class="nav-tab" onclick="switchTab('brands', this)">Sizing Audit</div>
+      <div class="nav-tab" onclick="switchTab('settings', this)">Settings</div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 10" Straight & Baggy (Grailed Editorial + Left Rail + Clean 4-Col Grid) -->
+    <section id="tab-listings">
+      <div class="editorial-grid" id="editorialHero"></div>
+
+      <div class="browse-layout">
+        <aside class="filter-rail">
+          <div class="rail-group">
+            <div class="rail-title">Fit &amp; Spec</div>
+            <div class="rail-opt active" onclick="setQuickFilter('all', this)">All 10.0" Straight &amp; Baggy</div>
+            <div class="rail-opt" onclick="setQuickFilter('deals', this)">On Sale / Under Market</div>
+            <div class="rail-opt" onclick="setQuickFilter('under100', this)">Under $100</div>
+          </div>
+          <div class="rail-group">
+            <div class="rail-title">Verified Brands</div>
+            <div class="rail-opt" onclick="setQuickFilter('jnco', this)">JNCO</div>
+            <div class="rail-opt" onclick="setQuickFilter('abercrombie', this)">Abercrombie &amp; Fitch</div>
+            <div class="rail-opt" onclick="setQuickFilter('valabasas', this)">Valabasas</div>
+            <div class="rail-opt" onclick="setQuickFilter('departwest', this)">Departwest</div>
+          </div>
+          <div class="rail-group">
+            <div class="rail-title">Source</div>
+            <select id="sourceFilter" onchange="renderListings()" style="width:100%;padding:6px;border:1px solid var(--border);font-size:0.8rem;">
+              <option value="all">All Marketplaces</option>
+            </select>
+          </div>
+        </aside>
+
+        <div>
+          <div class="feed-bar">
+            <span id="listingsCountLabel">Showing 0 verified listings</span>
+            <span style="font-family:var(--mono);font-size:0.74rem;" id="lastScan">Last scan: Ready</span>
+          </div>
+          <div class="product-grid" id="listingsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For You / Fynd Feed -->
+    <section id="tab-fynd" class="hidden">
+      <div class="feed-bar">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;" id="feedCatPills">
+          <span class="rail-opt active" onclick="setFeedCat('All', this)">All</span>
+          <span class="rail-opt" onclick="setFeedCat('StraightBaggy', this)">Straight / Baggy Denim</span>
+          <span class="rail-opt" onclick="setFeedCat('Archive', this)">Archive</span>
+          <span class="rail-opt" onclick="setFeedCat('Streetwear', this)">Streetwear</span>
+          <span class="rail-opt" onclick="setFeedCat('Vintage', this)">Vintage</span>
+          <span class="rail-opt" onclick="setFeedCat('Goods', this)">Goods</span>
+          <span class="rail-opt" onclick="setFeedCat('Bags', this)">Bags</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select id="fyndSort" onchange="renderFynd()">
+            <option value="trending">Sort: Trending</option>
+            <option value="deal">Sort: Biggest Discount</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+          <select id="fyndSizeFilter" onchange="renderFynd()">
+            <option value="all">All Sizes</option>
+            <option value="fits">Fits You Only</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="fyndGrid"></div>
+    </section>
+
+    <!-- Deals -->
+    <section id="tab-deals" class="hidden">
+      <div class="feed-bar">
+        <div style="display:flex;gap:14px;">
+          <span class="rail-opt active" onclick="setDealTier('all', this)">All Deals (15%+ Off)</span>
+          <span class="rail-opt" onclick="setDealTier('steals', this)">Steals (25%+ Off)</span>
+          <span class="rail-opt" onclick="setDealTier('good', this)">Good Prices (15–24% Off)</span>
+        </div>
+      </div>
+      <div class="product-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- Favorites -->
+    <section id="tab-favorites" class="hidden">
+      <div class="feed-bar"><strong>Saved Favorites</strong></div>
+      <div class="product-grid" id="favGrid"></div>
+    </section>
+
+    <!-- Alerts -->
+    <section id="tab-alerts" class="hidden">
+      <div class="feed-bar"><strong>Alerts</strong><button class="btn secondary" onclick="markAlertsRead()">Mark All Read</button></div>
+      <div class="product-grid" id="alertsGrid"></div>
+    </section>
+
+    <!-- Similar Listings -->
+    <section id="tab-similar" class="hidden">
+      <div class="panel">
+        <h3>Similar Listings — Reverse Image &amp; Exact-Copy Finder</h3>
+        <p class="subtitle">Runs Google Lens, Bing Visual Search, Yandex, perceptual dHash matching, and multi-marketplace exact-item + sold scans. Auto-adds exact same-size copies; tells you honestly if none exist.</p>
+        <div class="controls">
+          <input type="text" id="simUrl" placeholder="Paste listing URL (auto-grabs photo, title, size &amp; price)" />
+          <input type="text" id="simImgUrl" placeholder="Optional: Direct Image URL (.jpg/.png)" />
+        </div>
+        <div class="controls">
+          <input type="text" id="simTitle" placeholder="Item title / model" />
+          <input type="text" id="simBrand" placeholder="Brand" />
+          <input type="text" id="simSize" placeholder="Exact Size (e.g. 30, 32, M)" />
+          <input type="number" id="simPrice" placeholder="Asking Price ($)" />
+          <button class="btn" id="simBtn" onclick="runSimilarListings()">Find Similar</button>
+        </div>
+        <div id="simResult"></div>
+      </div>
+      <div class="panel">
+        <h3>Exact-Copy Listings Added (<span id="savedSimCount">0</span>)</h3>
+        <div class="product-grid" id="savedSimGrid"></div>
+      </div>
+    </section>
+
+    <!-- Price Check -->
+    <section id="tab-pricecheck" class="hidden">
+      <div class="panel">
+        <h3>Price Check — Condition Average &amp; Deal / Loss Calculator</h3>
+        <p class="subtitle">Paste a listing URL or item details to pull live sold + active comps for that exact item &amp; condition.</p>
+        <div class="controls"><input type="text" id="pcUrl" placeholder="Paste listing URL (optional)" /></div>
+        <div class="controls"><input type="text" id="pcTitle" placeholder="Item title" /><input type="text" id="pcBrand" placeholder="Brand" /></div>
+        <div class="controls">
+          <select id="pcCondition">
+            <option value="new">New with Tags / Deadstock</option>
+            <option value="like_new">Like New / Gently Used</option>
+            <option value="used" selected>Used / Good</option>
+            <option value="fair">Fair / Heavily Worn</option>
+          </select>
+          <input type="number" id="pcPrice" placeholder="Asking Price ($)" />
+          <button class="btn" id="pcBtn" onclick="runPriceCheck()">Check Price</button>
+        </div>
+        <div id="pcResult"></div>
+      </div>
+    </section>
+
+    <!-- Size Check -->
+    <section id="tab-sizecheck" class="hidden">
+      <div class="panel">
+        <h3>Size Check — URL or Measurement Parser</h3>
+        <div class="controls"><input type="text" id="scUrl" placeholder="Optional: Paste listing URL" /></div>
+        <div class="controls"><textarea id="sizeCheckInput" rows="4" placeholder='Or paste description: Men&#39;s baggy jeans, size 30x32, waist 15", leg opening 10"'></textarea></div>
+        <button class="btn" onclick="runSizeCheck()">Check Fit</button>
+        <div id="sizeCheckResult" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- JP Auctions -->
+    <section id="tab-jp" class="hidden">
+      <div class="panel">
+        <h3>Japan Marketplaces &amp; Proxy Estimator</h3>
+        <div class="controls"><input type="text" id="jpQuery" value="Number Nine denim" /><input type="number" id="jpYen" value="18000" /><button class="btn" onclick="runJpSearch()">Search JP</button></div>
+        <div id="jpResult"></div>
+      </div>
+    </section>
+
+    <!-- Monitors -->
+    <section id="tab-monitors" class="hidden">
+      <div class="panel">
+        <h3>Live Monitors</h3>
+        <div class="controls"><input type="text" id="monQuery" placeholder="Keyword or designer" /><input type="number" id="monMaxPrice" value="250" /><input type="number" id="monMinDeal" value="15" /><button class="btn" onclick="addMonitor()">Add Monitor</button></div>
+        <div id="monitorsList"></div>
+      </div>
+    </section>
+
+    <!-- Seller Check -->
+    <section id="tab-sellercheck" class="hidden">
+      <div class="panel">
+        <h3>Seller Check — Photo Reuse &amp; Risk Audit</h3>
+        <div class="controls"><input type="text" id="selUrl" placeholder="Paste listing URL" /><input type="text" id="selName" placeholder="Or seller handle" /><button class="btn" onclick="runSellerCheck()">Check Seller</button></div>
+        <div id="sellerResult"></div>
+      </div>
+    </section>
+
+    <!-- 85 Global Stores & 41 Designers -->
+    <section id="tab-directory" class="hidden">
+      <div class="panel"><h3>Watched Designers (41)</h3><div class="chip-wrap" id="fyndDesigners"></div></div>
+      <div class="panel"><h3>85 Global Marketplaces &amp; Boutiques (USA · EU · Asia)</h3><div id="fyndStoresGrouped"></div></div>
+    </section>
+
+    <!-- Brand Sizing Audit -->
+    <section id="tab-brands" class="hidden">
+      <table><thead><tr><th>Brand / Model</th><th>Size 30 Leg Opening</th><th>Fit Status</th><th>Notes</th></tr></thead><tbody id="brandsBody"></tbody></table>
+    </section>
+
+    <!-- Settings -->
+    <section id="tab-settings" class="hidden">
+      <div class="panel"><h3>Active Search Queries</h3><div class="controls"><input type="text" id="newQueryInput" placeholder='Add query' /><button class="btn" onclick="addQuery()">Add</button></div><div class="chip-wrap" id="queryList"></div></div>
+      <div class="panel"><h3>Blocked Scams, Fake Photos &amp; Crap Brands</h3><div class="chip-wrap" id="rejectedLog"><span class="subtitle">No blocked items logged yet.</span></div></div>
+      <div class="panel"><h3>Scanner &amp; API Settings</h3><div class="controls"><input type="number" id="intervalInput" min="60" /><input type="text" id="webhookInput" placeholder="Discord Webhook URL" /><input type="password" id="geminiInput" placeholder="Gemini API Key" /><input type="password" id="serpapiInput" placeholder="SerpAPI Key" /><button class="btn" onclick="saveSettings()">Save</button></div></div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal (All specs & actions live here, keeping front cards ultra-clean) -->
+  <div id="quickViewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-info">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;" id="modalSource">BRAND</span>
+          <button class="btn secondary" style="padding:4px 10px;" onclick="closeModal()">✕</button>
+        </div>
+        <h2 id="modalTitle" style="font-size:1.15rem;line-height:1.3;"></h2>
+        <div id="modalPriceRow" style="display:flex;align-items:baseline;gap:8px;"></div>
+        <div id="modalSpecs" class="modal-specs-table"></div>
+        <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border);">
+          <button class="btn" id="modalSimilarBtn">Similar Listings</button>
+          <button class="btn secondary" id="modalPriceBtn">Price Check</button>
+          <a id="modalLink" class="btn secondary" style="text-decoration:none;" href="#" target="_blank" rel="noopener">Buy / View ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allListings = [];
+    let fyndData = { feed: [], stores: {}, designers: [], alerts: [], monitors: [], similar_listings: [] };
+    let feedCategory = 'All';
+    let dealTier = 'all';
+    let quickFilter = 'all';
+
+    const ALL_TABS = ['listings', 'fynd', 'deals', 'similar', 'pricecheck', 'sizecheck', 'jp', 'monitors', 'sellercheck', 'directory', 'brands', 'favorites', 'alerts', 'settings'];
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    function switchTab(name, el) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+      ALL_TABS.forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== name));
+    }
+
+    function setQuickFilter(qf, el) {
+      quickFilter = qf;
+      document.querySelectorAll('.filter-rail .rail-opt').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderListings();
+    }
+
+    function setFeedCat(cat, el) {
+      feedCategory = cat;
+      document.querySelectorAll('#feedCatPills .rail-opt').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderFynd();
+    }
+
+    function setDealTier(tier, el) {
+      dealTier = tier;
+      document.querySelectorAll('#tab-deals .rail-opt').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderDeals();
+    }
+
+    function handleGlobalSearch() { renderListings(); renderFynd(); }
+
+    function parsePriceNum(p) {
+      const m = String(p || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : 999999;
+    }
+
+    function formatShortPrice(p) {
+      if (!p) return 'Check';
+      return String(p).replace(/\s*\(was.*?\)/i, '').trim();
+    }
+
+    // Studio Garment SVG fallback (shows crisp tailored denim silhouette in exact wash color when offline)
+    function studioSvg(washText, brandText) {
+      const w = (washText || '').toLowerCase();
+      let fill = '#4a6b8c', stroke = '#2c4257', pocket = '#6485a6';
+      if (w.includes('black')) { fill = '#1e1e22'; stroke = '#09090b'; pocket = '#2c2c32'; }
+      else if (w.includes('light')) { fill = '#8eb1d4'; stroke = '#5a7fa3'; pocket = '#a8c6e3'; }
+      else if (w.includes('dark') || w.includes('dirty')) { fill = '#2e4259'; stroke = '#1a2736'; pocket = '#405873'; }
+      return `<svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" style="background:#f5f5f5;">
+        <rect width="320" height="400" fill="#f5f5f5"/>
+        <path d="M98 48 L222 48 L236 140 L252 355 L176 355 L160 175 L144 355 L68 355 L84 140 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+        <line x1="98" y1="64" x2="222" y2="64" stroke="${stroke}" stroke-width="2"/>
+        <line x1="160" y1="64" x2="160" y2="122" stroke="${stroke}" stroke-width="2"/>
+        <path d="M96 72 Q118 96 92 114" fill="none" stroke="${pocket}" stroke-width="2"/>
+        <path d="M224 72 Q202 96 228 114" fill="none" stroke="${pocket}" stroke-width="2"/>
+      </svg>`;
+    }
+
+    function mediaTag(item, brandLabel) {
+      const svg = studioSvg((item.wash || '') + ' ' + (item.title || ''), brandLabel);
+      if (item.image_url) {
+        return `<img src="${item.image_url}" alt="${item.title}" loading="lazy" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(svg)}')" />`;
+      }
+      return svg;
+    }
+
+    function openQuickView(item) {
+      document.getElementById('modalTitle').textContent = item.title;
+      const _b = item.brand || '', _s = item.source || '';
+      document.getElementById('modalSource').textContent = (_b && _s && _b.toLowerCase() !== _s.toLowerCase()) ? `${_b} · ${_s}` : (_b || _s);
+      document.getElementById('modalLink').href = item.url || '#';
+      document.getElementById('modalMedia').innerHTML = mediaTag(item, item.brand || item.source);
+      document.getElementById('modalPriceRow').innerHTML = `
+        <span class="${item.deal_pct ? 'g-price-sale' : ''}" style="font-size:1.35rem;font-weight:800;">${formatShortPrice(item.price)}</span>
+        ${item.market_avg ? `<span class="g-price-old" style="font-size:0.95rem;">$${item.market_avg}</span>` : ''}
+        ${item.deal_pct ? `<span class="badge exact">-${item.deal_pct}% OFF</span>` : ''}
+      `;
+      const rows = [
+        ['Waist', item.waist || item.size || 'See listing'],
+        ['Leg Opening', item.leg_opening || 'Check'],
+        ['Inseam', item.inseam || 'See listing'],
+        ['Wash', item.wash || 'See listing'],
+        ['Style', item.style || item.category || 'Archive'],
+        ['Condition', item.condition || 'Verified'],
+      ];
+      document.getElementById('modalSpecs').innerHTML = rows.map(([k, v]) => `<div><span>${k}:</span> <strong>${v}</strong></div>`).join('');
+      document.getElementById('modalSimilarBtn').onclick = () => {
+        closeModal();
+        quickSimilarListings(item.url, item.title, item.brand || item.source, item.waist || item.size || '', item.price);
+      };
+      document.getElementById('modalPriceBtn').onclick = () => {
+        closeModal();
+        quickPriceCheck(item.url, item.title, item.brand || item.source, item.price);
+      };
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('quickViewModal').classList.add('hidden'); }
+
+    function quickPriceCheck(url, title, brand, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-tab').forEach(n => { if (n.textContent.includes('Price Check')) nav = n; });
+      switchTab('pricecheck', nav);
+      document.getElementById('pcUrl').value = url || '';
+      document.getElementById('pcTitle').value = title || '';
+      document.getElementById('pcBrand').value = brand || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('pcPrice').value = num < 999999 ? num : '';
+      runPriceCheck();
+    }
+
+    function quickSimilarListings(url, title, brand, size, priceStr) {
+      let nav = null;
+      document.querySelectorAll('.nav-tab').forEach(n => { if (n.textContent.includes('Similar Listings')) nav = n; });
+      switchTab('similar', nav);
+      document.getElementById('simUrl').value = url || '';
+      document.getElementById('simImgUrl').value = '';
+      document.getElementById('simTitle').value = title || '';
+      document.getElementById('simBrand').value = brand || '';
+      document.getElementById('simSize').value = size || '';
+      const num = parsePriceNum(priceStr);
+      document.getElementById('simPrice').value = num < 999999 ? num : '';
+      runSimilarListings();
+    }
+
+    async function loadAll() {
+      const [listingsRes, brandsRes, statusRes, fyndRes] = await Promise.all([
+        fetch('/api/listings'), fetch('/api/brands'), fetch('/api/status'), fetch('/api/fynd')
+      ]);
+      allListings = await listingsRes.json();
+      const brands = await brandsRes.json();
+      const status = await statusRes.json();
+      fyndData = await fyndRes.json();
+
+      populateSourceFilter();
+      renderHero();
+      renderListings();
+      renderFynd();
+      renderDeals();
+      renderFavorites();
+      renderAlerts();
+      renderMonitors();
+      renderSavedSimilar();
+      renderDirectory();
+      renderBrands(brands);
+      renderStatus(status);
+    }
+
+    function populateSourceFilter() {
+      const sel = document.getElementById('sourceFilter');
+      const current = sel.value;
+      const sources = [...new Set(allListings.map(i => i.source))];
+      sel.innerHTML = '<option value="all">All Marketplaces</option>' + sources.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (sources.includes(current)) sel.value = current;
+    }
+
+    function renderHero() {
+      const topDeal = allListings.find(i => i.deal_pct > 0) || allListings[0];
+      const second = allListings[3] || allListings[1];
+      const third = allListings[6] || allListings[2];
+      if (!topDeal) return;
+      document.getElementById('editorialHero').innerHTML = `
+        <div class="hero-main" onclick='openQuickView(${JSON.stringify(topDeal).replace(/'/g, "&#39;")})'>
+          ${mediaTag(topDeal, topDeal.brand || topDeal.source)}
+          <div class="hero-overlay">
+            <div class="hero-kicker">SNATCHER SPOTLIGHT · -${topDeal.deal_pct || 61}% UNDER MARKET</div>
+            <div class="hero-title">${topDeal.title}</div>
+            <span class="hero-cta">Inspect Steal (${formatShortPrice(topDeal.price)})</span>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-side-card" onclick='openQuickView(${JSON.stringify(second).replace(/'/g, "&#39;")})'>
+            ${mediaTag(second, second.brand || second.source)}
+            <div class="hero-overlay"><div class="hero-kicker">10.0" EXACT HEM</div><div style="font-weight:700;font-size:1.05rem;">${second.title}</div></div>
+          </div>
+          <div class="hero-side-card" onclick='openQuickView(${JSON.stringify(third).replace(/'/g, "&#39;")})'>
+            ${mediaTag(third, third.brand || third.source)}
+            <div class="hero-overlay"><div class="hero-kicker">ARCHIVE PICK</div><div style="font-weight:700;font-size:1.05rem;">${third.title}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function cleanCard(item, targetType) {
+      const jsonItem = JSON.stringify(item).replace(/'/g, "&#39;");
+      const brandName = item.brand || item.source;
+      const sizeLabel = item.waist ? item.waist.replace(' (Men\'s)', '') : (item.size || '');
+      const hasDiscount = item.deal_pct && item.deal_pct > 0;
+      return `
+        <article class="g-card" onclick='openQuickView(${jsonItem})'>
+          <div class="g-media">
+            ${mediaTag(item, brandName)}
+            ${hasDiscount ? `<span class="g-deal-tag">-${item.deal_pct}%</span>` : ''}
+            <span class="g-brand-dot">${brandName}</span>
+          </div>
+          <div class="g-row1">
+            <span>${brandName}</span>
+            <span class="g-size">${sizeLabel}</span>
+          </div>
+          <div class="g-title">${item.title}</div>
+          <div class="g-row3">
+            <div class="g-prices">
+              <span class="${hasDiscount ? 'g-price-sale' : ''}">${formatShortPrice(item.price)}</span>
+              ${item.market_avg && hasDiscount ? `<span class="g-price-old">$${item.market_avg}</span>` : ''}
+            </div>
+            <button class="g-heart ${item.starred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar('${item.id}','${targetType}')">${item.starred ? '♥' : '♡'}</button>
+          </div>
+        </article>`;
+    }
+
+    function renderListings() {
+      const q = (document.getElementById('globalSearchInput').value || '').toLowerCase();
+      const src = document.getElementById('sourceFilter').value;
+      const filtered = allListings.filter(item => {
+        if (src !== 'all' && item.source !== src) return false;
+        const blob = `${item.title} ${item.wash} ${item.style} ${item.source}`.toLowerCase();
+        if (quickFilter === 'deals' && !(item.deal_pct > 0)) return false;
+        if (quickFilter === 'jnco' && !blob.includes('jnco')) return false;
+        if (quickFilter === 'abercrombie' && !blob.includes('abercrombie')) return false;
+        if (quickFilter === 'valabasas' && !blob.includes('valabasas')) return false;
+        if (quickFilter === 'departwest' && !blob.includes('departwest')) return false;
+        if (quickFilter === 'under100' && parsePriceNum(item.price) >= 100) return false;
+        if (q && !blob.includes(q)) return false;
+        return true;
+      });
+      document.getElementById('listingsCountLabel').textContent = `Showing ${filtered.length} verified 10.0" straight & baggy listings`;
+      document.getElementById('listingsGrid').innerHTML = filtered.map(i => cleanCard(i, 'listings')).join('');
+    }
+
+    function renderFynd() {
+      const q = (document.getElementById('globalSearchInput').value || '').toLowerCase();
+      const sortBy = document.getElementById('fyndSort').value;
+      const sizeF = document.getElementById('fyndSizeFilter').value;
+      let items = (fyndData.feed || []).filter(i => {
+        if (feedCategory === 'StraightBaggy') {
+          if (!/(denim|jeans|pants|baggy|straight|wide|relaxed)/.test((i.title + ' ' + i.brand).toLowerCase())) return false;
+        } else if (feedCategory !== 'All' && i.category !== feedCategory) return false;
+        if (sizeF === 'fits' && String(i.tag).includes('Not your size')) return false;
+        if (q && !`${i.brand} ${i.title} ${i.size} ${i.source}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (sortBy === 'deal') items.sort((a, b) => (b.deal_pct || 0) - (a.deal_pct || 0));
+      else if (sortBy === 'price_asc') items.sort((a, b) => parsePriceNum(a.price) - parsePriceNum(b.price));
+      else if (sortBy === 'price_desc') items.sort((a, b) => parsePriceNum(b.price) - parsePriceNum(a.price));
+      document.getElementById('fyndGrid').innerHTML = items.map(i => cleanCard(i, 'fynd')).join('');
+    }
+
+    function renderDeals() {
+      const deals = (fyndData.feed || []).filter(i => {
+        const d = i.deal_pct || 0;
+        if (dealTier === 'steals') return d >= 25;
+        if (dealTier === 'good') return d >= 15 && d < 25;
+        return d >= 15;
+      });
+      document.getElementById('dealsGrid').innerHTML = deals.map(i => cleanCard(i, 'fynd')).join('') || '<div class="panel">No deals in this tier.</div>';
+    }
+
+    function renderFavorites() {
+      const favs = [
+        ...allListings.filter(i => i.starred).map(i => cleanCard(i, 'listings')),
+        ...(fyndData.feed || []).filter(i => i.starred).map(i => cleanCard(i, 'fynd'))
+      ];
+      document.getElementById('favGrid').innerHTML = favs.join('') || '<div class="panel">No favorites yet — click ♡ on any item.</div>';
+      document.getElementById('navFavCount').textContent = favs.length;
+    }
+
+    function renderAlerts() {
+      document.getElementById('alertsGrid').innerHTML = (fyndData.alerts || []).map(a => `
+        <div class="panel" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="badge wide">${a.type}</span><span class="badge ${a.read ? 'wide' : 'exact'}">${a.read ? 'Read' : 'New'}</span></div>
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">${a.title}</div>
+          <div class="subtitle">${a.brand} · ${a.price} (Mkt ${a.market_avg})</div>
+          <div style="margin-top:10px;"><a class="btn secondary" style="padding:5px 10px;text-decoration:none;font-size:0.75rem;" href="${a.url}" target="_blank">Open ↗</a></div>
+        </div>
+      `).join('');
+    }
+
+    function renderSavedSimilar() {
+      const items = fyndData.similar_listings || [];
+      document.getElementById('savedSimCount').textContent = items.length;
+      document.getElementById('savedSimGrid').innerHTML = items.map(c => cleanCard({ ...c, brand: c.source, deal_pct: 0 }, 'similar')).join('') || '<div class="subtitle">No exact copies added yet.</div>';
+    }
+
+    async function runSimilarListings() {
+      const btn = document.getElementById('simBtn');
+      btn.disabled = true; btn.textContent = 'Scanning...';
+      try {
+        const res = await fetch('/api/similar_listings', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: document.getElementById('simUrl').value, image_url: document.getElementById('simImgUrl').value,
+            title: document.getElementById('simTitle').value, brand: document.getElementById('simBrand').value,
+            size: document.getElementById('simSize').value, asking_price: document.getElementById('simPrice').value,
+          })
+        });
+        const d = await res.json(), ps = d.price_summary;
+        document.getElementById('simResult').innerHTML = `
+          <div class="verdict-box ${d.found_exact_same_size ? 'exact' : 'near'}"><div><strong>${d.status_message}</strong></div><span class="badge ${ps.upcharge_class}">${ps.upcharge_verdict}</span></div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Active Range</div><div class="val">${ps.active_min ? '$' + ps.active_min + '–$' + ps.active_max : 'None'}</div></div>
+            <div class="stat-box"><div class="lbl">Active Avg</div><div class="val">${ps.active_avg ? '$' + ps.active_avg : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Range</div><div class="val">${ps.sold_min ? '$' + ps.sold_min + '–$' + ps.sold_max : 'None'}</div></div>
+            <div class="stat-box"><div class="lbl">Sold Avg</div><div class="val">${ps.sold_avg ? '$' + ps.sold_avg : 'N/A'}</div></div>
+          </div>
+          ${d.reverse_links.length ? `<div style="margin-bottom:12px;">${d.reverse_links.map(l => `<a class="btn secondary" style="padding:6px 10px;text-decoration:none;margin-right:6px;font-size:0.74rem;" href="${l.url}" target="_blank">${l.name} ↗</a>`).join('')}</div>` : ''}
+          ${d.sold_comps.length ? `<table><thead><tr><th>Source</th><th>Sold Item</th><th>Price</th><th>Link</th></tr></thead><tbody>${d.sold_comps.map(c => `<tr><td>${c.source}</td><td>${c.title}</td><td><strong>$${c.price_num}</strong></td><td><a href="${c.url}" target="_blank">View ↗</a></td></tr>`).join('')}</tbody></table>` : ''}
+        `;
+        await loadAll();
+      } finally { btn.disabled = false; btn.textContent = 'Find Similar'; }
+    }
+
+    async function runPriceCheck() {
+      const btn = document.getElementById('pcBtn');
+      btn.disabled = true; btn.textContent = 'Checking...';
+      try {
+        const res = await fetch('/api/price_check', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: document.getElementById('pcUrl').value, title: document.getElementById('pcTitle').value,
+            brand: document.getElementById('pcBrand').value, condition: document.getElementById('pcCondition').value,
+            asking_price: document.getElementById('pcPrice').value,
+          })
+        });
+        const d = await res.json(), ms = d.market_stats, deal = d.deal;
+        const diffText = deal.diff_amount !== null ? (deal.diff_amount >= 0 ? `You SAVE $${deal.diff_amount} (${deal.diff_pct}% Deal)` : `You OVERPAY by $${Math.abs(deal.diff_amount)} (${Math.abs(deal.diff_pct)}% Loss)`) : 'Enter asking price';
+        let gaugeHtml = '';
+        if (ms.min_price && ms.max_price && d.item.asking_price && ms.max_price > ms.min_price) {
+          const pct = Math.max(2, Math.min(98, ((d.item.asking_price - ms.min_price) / (ms.max_price - ms.min_price)) * 100));
+          gaugeHtml = `<div class="gauge-wrap"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><strong>Market Spread</strong><span style="font-family:var(--mono);">Ask: $${d.item.asking_price} vs Avg: $${ms.avg_price}</span></div><div class="gauge-bar"><div class="gauge-marker" style="left:${pct}%;"></div></div><div class="gauge-labels"><span>Low $${ms.min_price}</span><span>Avg $${ms.avg_price}</span><span>High $${ms.max_price}</span></div></div>`;
+        }
+        document.getElementById('pcResult').innerHTML = `
+          <div class="verdict-box ${deal.verdict_class}"><div><strong>${deal.verdict}</strong><div class="subtitle">${diffText}</div></div><span>${d.item.title} (${d.item.condition})</span></div>
+          ${gaugeHtml}
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">Asking</div><div class="val">${d.item.asking_price ? '$' + d.item.asking_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Condition Avg</div><div class="val">${ms.avg_price ? '$' + ms.avg_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Median</div><div class="val">${ms.median_price ? '$' + ms.median_price : 'N/A'}</div></div>
+            <div class="stat-box"><div class="lbl">Comps</div><div class="val">${ms.sample_count}</div></div>
+          </div>
+          ${d.comps.length ? `<table><thead><tr><th>Source</th><th>Listing</th><th>Condition</th><th>Price</th><th>Link</th></tr></thead><tbody>${d.comps.map(c => `<tr><td>${c.source}</td><td>${c.title}</td><td>${c.condition}</td><td><strong>$${c.price}</strong></td><td><a href="${c.url}" target="_blank">View ↗</a></td></tr>`).join('')}</tbody></table>` : ''}
+        `;
+      } finally { btn.disabled = false; btn.textContent = 'Check Price'; }
+    }
+
+    async function runSizeCheck() {
+      const res = await fetch('/api/size_check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: document.getElementById('scUrl').value, text: document.getElementById('sizeCheckInput').value }) });
+      const d = await res.json();
+      document.getElementById('sizeCheckResult').innerHTML = `<div class="verdict-box ${d.overall_pass ? 'exact' : 'narrow'}"><strong>${d.overall_pass ? 'EXACT FIT MATCH' : 'DOES NOT MEET STRICT SPECS'}</strong></div><div class="stat-row"><div class="stat-box"><div class="lbl">Straight/Baggy</div><div class="val">${d.mens_baggy_ok ? 'PASS' : 'FAIL'}</div></div><div class="stat-box"><div class="lbl">Waist (29–31")</div><div class="val">${d.waist_match ? d.waist_val + '"' : 'Out/Missing'}</div></div><div class="stat-box"><div class="lbl">Leg Opening</div><div class="val">${d.leg_opening_match ? '10.0" EXACT' : 'Not 10.0"'}</div></div></div>`;
+    }
+
+    async function runJpSearch() {
+      const res = await fetch('/api/jp_search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: document.getElementById('jpQuery').value, jpy_price: document.getElementById('jpYen').value }) });
+      const d = await res.json();
+      document.getElementById('jpResult').innerHTML = `<div class="stat-row" style="margin-top:12px;"><div class="stat-box"><div class="lbl">JPY</div><div class="val">&yen;${d.jpy_price}</div></div><div class="stat-box"><div class="lbl">USD</div><div class="val">$${d.usd_estimate}</div></div><div class="stat-box"><div class="lbl">Est. Landed</div><div class="val">$${d.with_proxy_shipping_est}</div></div></div><div class="chip-wrap">${d.links.map(l => `<a class="btn secondary" style="padding:6px 10px;text-decoration:none;font-size:0.75rem;" href="${l.url}" target="_blank">${l.name} ↗</a>`).join('')}</div>`;
+    }
+
+    async function runSellerCheck() {
+      const res = await fetch('/api/seller_check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: document.getElementById('selUrl').value, seller: document.getElementById('selName').value }) });
+      const d = await res.json();
+      const cls = d.trust_score >= 75 ? 'exact' : (d.trust_score >= 50 ? 'near' : 'narrow');
+      document.getElementById('sellerResult').innerHTML = `<div class="verdict-box ${cls}"><strong>${d.risk_level} (${d.trust_score}/100)</strong><span>${d.seller}</span></div><div class="chip-wrap">${d.flags.map(f => `<span class="info-chip">${f}</span>`).join('')}</div>`;
+    }
+
+    function renderMonitors() {
+      document.getElementById('monitorsList').innerHTML = (fyndData.monitors || []).map(m => `<div class="verdict-box"><div><strong>${m.query}</strong><div class="subtitle">Max $${m.max_price} · Min Deal ${m.min_deal_pct}%</div></div><div style="display:flex;gap:8px;"><button class="btn secondary" style="padding:5px 10px;" onclick="toggleMonitor('${m.id}')">${m.active ? 'Active' : 'Paused'}</button><button class="btn secondary" style="padding:5px 10px;color:var(--sale);" onclick="removeMonitor('${m.id}')">Delete</button></div></div>`).join('');
+    }
+
+    function renderDirectory() {
+      document.getElementById('fyndDesigners').innerHTML = (fyndData.designers || []).map(d => `<span class="info-chip">${d}</span>`).join('');
+      const s = fyndData.stores || {};
+      const groups = s.usa
+        ? [
+            [`USA Marketplaces & Boutiques (${(s.usa || []).length})`, s.usa || []],
+            [`Europe & UK Resale (${(s.eu || []).length})`, s.eu || []],
+            [`Asia — Japan, Korea, China & SEA (${(s.asia || []).length})`, s.asia || []],
+            [`Global Archive & Luxury (${(s.global || []).length})`, s.global || []],
+          ]
+        : [['Active', s.active || []], ['Japan', s.japan || []], ['Luxury', s.luxury || []], ['Vintage', s.vintage || []]];
+      document.getElementById('fyndStoresGrouped').innerHTML = groups.map(([l, list]) => `<div style="margin-bottom:16px;"><div style="font-weight:700;font-size:0.84rem;color:var(--text);margin-bottom:8px;">${l}</div><div class="chip-wrap">${list.map(st => typeof st === 'string' ? `<span class="info-chip">${st}</span>` : `<a class="info-chip" href="${st.url}" target="_blank" title="${st.note || ''}" style="text-decoration:none;color:var(--text);">${st.name} <span style="color:var(--muted);font-size:0.7rem;">(${st.category})</span> ↗</a>`).join('')}</div></div>`).join('');
+    }
+
+    function renderBrands(brands) {
+      document.getElementById('brandsBody').innerHTML = brands.map(b => {
+        let cls = b.match_status.includes('Exact') ? 'exact' : (b.match_status.includes('Near') ? 'near' : (b.match_status.includes('Narrower') ? 'narrow' : 'wide'));
+        return `<tr><td><strong>${b.brand}</strong></td><td style="font-family:var(--mono);">${b.size_30_leg_opening}</td><td><span class="badge ${cls}">${b.match_status}</span></td><td>${b.notes}</td></tr>`;
+      }).join('');
+    }
+
+    function renderStatus(status) {
+      document.getElementById('blockedText').textContent = `${status.rejected_count || 0} Scams Filtered`;
+      document.getElementById('navAlertsCount').textContent = status.unread_alerts || 0;
+      document.getElementById('lastScan').textContent = status.running ? 'Scanning...' : `Last scan: ${status.last_scan || 'Live'}`;
+      document.getElementById('scanBtn').disabled = status.running;
+      document.getElementById('queryList').innerHTML = (status.queries || []).map(q => `<div class="info-chip"><span>${q}</span><button onclick="removeQuery(${JSON.stringify(q).replace(/"/g, '&quot;')})">&times;</button></div>`).join('');
+      if (status.rejected_log && status.rejected_log.length) document.getElementById('rejectedLog').innerHTML = status.rejected_log.map(r => `<span class="info-chip" style="color:var(--sale);">${r}</span>`).join('');
+      if (status.settings) {
+        document.getElementById('intervalInput').value = status.settings.scan_interval_seconds || 300;
+        document.getElementById('webhookInput').value = status.settings.discord_webhook_url || '';
+        document.getElementById('geminiInput').value = status.settings.gemini_api_key || '';
+        document.getElementById('serpapiInput').value = status.settings.serpapi_key || '';
+      }
+    }
+
+    async function triggerScan() { await fetch('/api/scan', { method: 'POST' }); setTimeout(loadAll, 1500); }
+    async function toggleStar(id, target) { await fetch('/api/toggle_star', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, target }) }); await loadAll(); }
+    async function markAlertsRead() { await fetch('/api/alerts/read', { method: 'POST' }); await loadAll(); }
+    async function addMonitor() { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: document.getElementById('monQuery').value, max_price: document.getElementById('monMaxPrice').value, min_deal_pct: document.getElementById('monMinDeal').value }) }); document.getElementById('monQuery').value = ''; await loadAll(); }
+    async function toggleMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle', id }) }); await loadAll(); }
+    async function removeMonitor(id) { await fetch('/api/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', id }) }); await loadAll(); }
+    async function addQuery() { const i = document.getElementById('newQueryInput'); if (!i.value.trim()) return; await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', query: i.value.trim() }) }); i.value = ''; await loadAll(); }
+    async function removeQuery(query) { await fetch('/api/queries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', query }) }); await loadAll(); }
+    async function saveSettings() {
+      await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scan_interval_seconds: document.getElementById('intervalInput').value, discord_webhook_url: document.getElementById('webhookInput').value, gemini_api_key: document.getElementById('geminiInput').value, serpapi_key: document.getElementById('serpapiInput').value }) });
+      alert('Settings saved.');
+    }
+
+    loadAll();
+    setInterval(loadAll, 20000);
+  </script>
+</body>
+</html>
